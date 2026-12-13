@@ -4,6 +4,8 @@ An AI agent that turns a hiring request such as "Data Analyst, Bangalore" into a
 
 It is built with LangGraph and LangChain, uses open models on Groq, and gets its job ads from the Adzuna API.
 
+**Live app:** https://ujjwal-talent-market-scout.streamlit.app (it asks for a passcode, because it runs on free API limits)
+
 You can read two finished briefs in [samples](samples) and the reasoning behind the design in [WRITEUP.md](WRITEUP.md).
 
 ## Setup
@@ -44,6 +46,8 @@ In the browser:
 ```bash
 uv run streamlit run app.py
 ```
+
+Set `APP_PASSCODE` in `.env` to put a passcode in front of the web app.
 
 A run takes between half a minute and two minutes. The slower ones are waiting for the token limits of the free Groq plan.
 
