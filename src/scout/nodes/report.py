@@ -180,7 +180,9 @@ def _assemble(
             postings_fetched=len({p.id for r in results for p in r.postings}),
             postings_analysed=len(analysed),
             postings_relevant=stats.relevant_count,
-            searches=[f"{r.query}: {r.total_matches} live ads" for r in results if not r.repeated],
+            searches=[
+                f"{r.query}: {_live_ads(r.total_matches)}" for r in results if not r.repeated
+            ],
             times_broadened=state.get("retries", 0),
             assumptions=[tidy(a) for a in state.get("assumptions") or []],
             warnings=[tidy(w) for w in warnings],
@@ -217,3 +219,7 @@ def _sources(state: ScoutState, insights: list[Insight]) -> list[SourcePosting]:
         for id, p in found.items()
         if id in wanted
     ]
+
+
+def _live_ads(count: int) -> str:
+    return "1 live ad" if count == 1 else f"{count} live ads"
