@@ -7,7 +7,7 @@ or runs out of allowance, the next attempt can move to the other lane.
 
 import threading
 import time
-from collections import defaultdict, deque
+from collections import defaultdict
 from collections.abc import Callable
 from typing import TypeVar
 
@@ -39,15 +39,21 @@ class MalformedOutput(Exception):
 
 
 class ModelLane:
-    """One model and its rolling one minute token budget. Safe to share between threads."""
+    """One model and its token budget. Safe to share between threads.
+
+    Groq refills the allowance all the time instead of once a minute, so this works the same
+    way. Each call books an estimate first and the booking is corrected with the real usage.
+    """
 
     def __init__(self, name: str, model, budget: int, clock: Callable, sleep: Callable):
         self.name = name
         self.model = model
         self._budget = budget
+        self._refill = budget / 60  # tokens per second
         self._clock = clock
         self._sleep = sleep
-        self._spent: deque[tuple[float, int]] = deque()
+        self._free = float(budget)
+        self._updated = clock()
         self._blocked_until = 0.0
         self._lock = threading.Lock()
 
@@ -58,27 +64,25 @@ class ModelLane:
 
     def _wait_needed(self, tokens: int) -> float:
         now = self._clock()
-        while self._spent and now - self._spent[0][0] >= 60:
-            self._spent.popleft()
-        wait = max(0.0, self._blocked_until - now)
-        free = self._budget - sum(used for _, used in self._spent)
-        for spent_at, used in self._spent:
-            if free >= tokens:
-                break
-            free += used
-            wait = max(wait, spent_at + 60 - now)
-        return wait
+        self._free = min(self._budget, self._free + (now - self._updated) * self._refill)
+        self._updated = now
+        refill = (min(tokens, self._budget) - self._free) / self._refill
+        return max(0.0, refill, self._blocked_until - now)
 
     def reserve(self, tokens: int) -> None:
-        """Block until the tokens fit, then count them as spent."""
-        tokens = min(tokens, self._budget)
+        """Wait until the tokens fit, then book them."""
         while True:
             with self._lock:
                 wait = self._wait_needed(tokens)
-                if wait <= 0:
-                    self._spent.append((self._clock(), tokens))
+                if wait <= 0.01:
+                    self._free -= tokens
                     return
             self._sleep(wait)
+
+    def settle(self, booked: int, used: int) -> None:
+        """Replace the estimate with what the call really used."""
+        with self._lock:
+            self._free += booked - used
 
     def block_for(self, seconds: float) -> None:
         with self._lock:
@@ -93,6 +97,7 @@ class ScoutLLM:
         clock: Callable = time.monotonic,
         sleep: Callable = time.sleep,
     ):
+        self.tokens_used: dict[str, int] = defaultdict(int)
         self._lanes = lanes or [
             ModelLane(
                 name,
@@ -116,7 +121,7 @@ class ScoutLLM:
     ) -> T:
         """Return a filled in schema. Bulk calls use whichever model is free first."""
 
-        def call(lane: ModelLane, problem: str) -> T:
+        def call(lane: ModelLane, problem: str) -> tuple[T, AIMessage]:
             messages = [SystemMessage(system), HumanMessage(user)]
             if problem:
                 messages.append(HumanMessage(f"Your last reply was rejected. {problem} Try again."))
@@ -126,7 +131,7 @@ class ScoutLLM:
             reply = runnable.invoke(messages)
             if reply["parsed"] is None:
                 raise MalformedOutput(f"It did not match the schema: {reply['parsing_error']}")
-            return reply["parsed"]
+            return reply["parsed"], reply["raw"]
 
         size = len(system) + len(user) + len(str(schema.model_json_schema()))
         return self._run(call, size // 4 + expected_output, bulk)
@@ -134,10 +139,11 @@ class ScoutLLM:
     def call_tools(self, messages: list[BaseMessage], tools: list, *, force: bool) -> AIMessage:
         """Let the model decide which tool to call. With force it has to call one."""
 
-        def call(lane: ModelLane, problem: str) -> AIMessage:
+        def call(lane: ModelLane, problem: str) -> tuple[AIMessage, AIMessage]:
             extra = [HumanMessage(f"That tool call was rejected. {problem}")] if problem else []
             bound = lane.model.bind_tools(tools, tool_choice="any" if force else "auto")
-            return bound.invoke([*messages, *extra])
+            reply = bound.invoke([*messages, *extra])
+            return reply, reply
 
         size = sum(len(str(m.content)) for m in messages)
         return self._run(call, size // 4 + 600, bulk=False)
@@ -149,7 +155,11 @@ class ScoutLLM:
             lane = self._pick_lane(tokens, bulk, failures)
             lane.reserve(tokens)
             try:
-                return call(lane, problem)
+                answer, raw = call(lane, problem)
+                used = (getattr(raw, "usage_metadata", None) or {}).get("total_tokens", tokens)
+                lane.settle(tokens, used)
+                self.tokens_used[lane.name] += used
+                return answer
             except groq.RateLimitError as error:
                 lane.block_for(_retry_after(error))
             except TRANSIENT_ERRORS:

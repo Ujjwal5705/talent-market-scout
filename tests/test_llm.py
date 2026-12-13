@@ -113,4 +113,13 @@ def test_bulk_calls_spread_over_both_models():
     first, second = FakeModel(good(1), good(3)), FakeModel(good(2))
     llm, clock = build(first, second, budget=1_000)
     assert [ask(llm, bulk=True, expected_output=900) for _ in range(3)] == [1, 2, 3]
-    assert clock.sleeps == [60]
+    assert len(clock.sleeps) == 1  # the third call waits for the refill
+
+
+def test_budget_is_corrected_with_real_usage():
+    clock = FakeClock()
+    lane = ModelLane("m", None, 6_000, clock, clock.sleep)
+    lane.reserve(6_000)
+    assert lane.wait_needed(3_000) == pytest.approx(30)
+    lane.settle(booked=6_000, used=1_000)
+    assert lane.wait_needed(3_000) == 0
