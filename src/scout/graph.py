@@ -1,6 +1,8 @@
 """The graph. Every routing decision is a small function in this file."""
 
 import inspect
+import sqlite3
+from pathlib import Path
 from typing import Literal
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -9,6 +11,7 @@ from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from langgraph.store.base import BaseStore
+from langgraph.store.sqlite import SqliteStore
 from langgraph.types import Send
 from pydantic import BaseModel
 
@@ -16,6 +19,7 @@ from scout import schemas
 from scout.context import ScoutContext
 from scout.nodes.analyse import analyse_batch, make_batches
 from scout.nodes.gather import broaden, collect, run_tools, search_agent
+from scout.nodes.memory import load_preferences, save_preferences
 from scout.nodes.report import compute_stats, write_brief
 from scout.nodes.skills import check_skills
 from scout.nodes.understand import (
@@ -83,9 +87,18 @@ def memory_saver() -> MemorySaver:
     return MemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=allowed))
 
 
+def open_store(path: str | Path = ".cache/memory.sqlite") -> SqliteStore:
+    """A store on disk, so preferences survive a restart."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    store = SqliteStore(sqlite3.connect(path, check_same_thread=False, isolation_level=None))
+    store.setup()
+    return store
+
+
 def build_graph(checkpointer: BaseCheckpointSaver | None = None, store: BaseStore | None = None):
     graph = StateGraph(ScoutState, context_schema=ScoutContext)
 
+    graph.add_node("load_preferences", load_preferences)
     graph.add_node("check_request", check_request)
     graph.add_node("ask_user", ask_user)
     graph.add_node("merge_answers", merge_answers)
@@ -99,8 +112,10 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None, store: BaseStor
     graph.add_node("check_skills", check_skills)
     graph.add_node("compute_stats", compute_stats)
     graph.add_node("write_brief", write_brief)
+    graph.add_node("save_preferences", save_preferences)
 
-    graph.add_edge(START, "check_request")
+    graph.add_edge(START, "load_preferences")
+    graph.add_edge("load_preferences", "check_request")
     graph.add_conditional_edges("check_request", is_request_clear)
     graph.add_edge("ask_user", "merge_answers")
     graph.add_edge("merge_answers", "plan_search")
@@ -122,6 +137,7 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None, store: BaseStor
     graph.add_edge("analyse_batch", "check_skills")  # runs once, after the last batch
     graph.add_edge("check_skills", "compute_stats")
     graph.add_edge("compute_stats", "write_brief")
-    graph.add_edge("write_brief", END)
+    graph.add_edge("write_brief", "save_preferences")
+    graph.add_edge("save_preferences", END)
 
     return graph.compile(checkpointer=checkpointer or memory_saver(), store=store)

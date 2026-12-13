@@ -9,7 +9,7 @@ from pathlib import Path
 from langgraph.types import Command
 
 from scout.config import MissingKeys, load_context
-from scout.graph import build_graph
+from scout.graph import build_graph, open_store
 from scout.llm import LLMError
 from scout.render import to_markdown
 from scout.runner import advance, save
@@ -21,7 +21,7 @@ def main() -> None:
     if not request:
         sys.exit("Please give a role and a location.")
     try:
-        context = load_context(review_plan=args.review_plan)
+        context = load_context(review_plan=args.review_plan, user_id=args.user)
         brief, warnings = _run(request, context)
     except (MissingKeys, LLMError) as error:
         sys.exit(str(error))
@@ -42,12 +42,15 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--review-plan", action="store_true", help="pause to approve or edit the search plan"
     )
+    parser.add_argument(
+        "--user", default="local", help="whose preferences to remember (default: local)"
+    )
     parser.add_argument("--out", default="runs", help="folder for the results (default: runs)")
     return parser.parse_args()
 
 
 def _run(request: str, context):
-    graph, thread = build_graph(), str(uuid.uuid4())
+    graph, thread = build_graph(store=open_store()), str(uuid.uuid4())
     graph_input = {"raw_request": request}
     while True:
         outcome = advance(graph, graph_input, thread, context, lambda step: print(f"  {step}"))

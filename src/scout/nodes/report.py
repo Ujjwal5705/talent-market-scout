@@ -49,13 +49,16 @@ def compute_stats(state: ScoutState) -> dict:
     plan, postings = state["plan"], relevant_only(state)
     analysed = state.get("analysed") or []
     local = COUNTRY_CURRENCY.get(plan.country, "USD")
-    wanted = _wanted_currency(state) or local
+    asked = _currency_code(state["request"].currency)
+    remembered = _currency_code((state.get("preferences") or {}).get("currency"))
+    wanted = asked or remembered or local
     currency, rate, note = wanted, 1.0, None
     if wanted != local:
         quote = get_rate(local, wanted)
         if quote:
             rate = quote[0]
-            note = f"Pay was converted from {local} to {wanted} at the rate of {quote[1]}."
+            why = "" if asked else f" {wanted} was remembered from an earlier run."
+            note = f"Pay was converted from {local} to {wanted} at the rate of {quote[1]}.{why}"
         else:
             currency = local
             note = f"No exchange rate was available for {wanted}, so pay is shown in {local}."
@@ -74,9 +77,8 @@ def compute_stats(state: ScoutState) -> dict:
     return {"stats": stats, "assumptions": pay_notes(postings, analysed, note)}
 
 
-def _wanted_currency(state: ScoutState) -> str | None:
-    asked = state["request"].currency or (state.get("preferences") or {}).get("currency")
-    return asked.upper() if asked and re.fullmatch(r"[A-Za-z]{3}", asked) else None
+def _currency_code(value: str | None) -> str | None:
+    return value.upper() if value and re.fullmatch(r"[A-Za-z]{3}", value) else None
 
 
 def write_brief(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:

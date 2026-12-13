@@ -10,5 +10,5 @@ from scout.adzuna import AdzunaClient
 class ScoutContext:
     llm: Any  # ScoutLLM, or a fake one in tests
     jobs: AdzunaClient
-    user_id: str = "local"  # owner of the long term preferences
+    user_id: str = ""  # whose preferences to use. Empty means nothing is remembered
     review_plan: bool = False  # pause so the user can approve or edit the search plan
