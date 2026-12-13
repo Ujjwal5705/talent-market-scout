@@ -4,7 +4,7 @@ from langgraph.runtime import Runtime
 from langgraph.types import interrupt
 from pydantic import ValidationError
 
-from scout.adzuna import COUNTRY_CURRENCY
+from scout.adzuna import COUNTRY_CURRENCY, country_code
 from scout.context import ScoutContext
 from scout.matching import key_words
 from scout.prompts import CHECK_REQUEST, MERGE_ANSWERS, PLAN_SEARCH
@@ -35,7 +35,7 @@ def check_request(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:
     """Read the request and decide what, if anything, has to be asked."""
     check = runtime.context.llm.structured(RequestCheck, CHECK_REQUEST, state["raw_request"])
     questions = [] if check.is_clear else check.questions[:MAX_QUESTIONS]
-    if check.request.country.lower() not in COUNTRY_CURRENCY:
+    if country_code(check.request.country) not in COUNTRY_CURRENCY:
         questions = [*questions[: MAX_QUESTIONS - 1], _country_question(check.request.country)]
     return {"request": check.request, "questions": questions}
 
@@ -112,7 +112,7 @@ def _tidy(plan: SearchPlan, request: HiringRequest) -> SearchPlan:
         update={
             "titles": titles[:5] or [request.role],
             "broader_titles": broader,
-            "country": plan.country.strip().lower(),
+            "country": country_code(plan.country),
             "max_days_old": min(max(plan.max_days_old, 1), 180),
             "target_postings": min(max(plan.target_postings, 10), MAX_TARGET),
         }

@@ -1,5 +1,5 @@
 import pytest
-from fakes import PLAN, QUESTIONS, FakeJobs, FakeLLM, make_postings
+from fakes import PLAN, QUESTIONS, REQUEST, FakeJobs, FakeLLM, make_postings
 from langgraph.types import Command
 
 from scout.adzuna import JobsApiError
@@ -132,6 +132,22 @@ def test_every_title_is_searched_again_after_broadening():
         ("Data Analyst", "Karnataka"),
         ("Business Analyst", "Karnataka"),
     ]
+
+
+def test_whole_country_search_widens_the_dates_instead():
+    plan = PLAN.model_copy(update={"location": "", "broader_location": ""})
+    jobs = FakeJobs(lambda title, place: make_postings(3, title))
+    _, _, result = start(FakeLLM(plan=plan), jobs)
+    assert result["plan"].max_days_old == 180
+    assert len(jobs.searches) == 5  # no search was made twice
+
+
+@pytest.mark.parametrize(("country", "asks"), [("uk", False), ("gb", False), ("ae", True)])
+def test_only_unsupported_countries_lead_to_a_question(country, asks):
+    request = REQUEST.model_copy(update={"country": country})
+    check = RequestCheck(request=request, is_clear=True, questions=[])
+    _, _, result = start(FakeLLM(replies={RequestCheck: check}), FakeJobs(plenty))
+    assert ("__interrupt__" in result) is asks
 
 
 def test_broadening_stops_once_there_are_enough():

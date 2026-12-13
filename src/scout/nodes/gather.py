@@ -12,6 +12,7 @@ from scout.state import ScoutState
 from scout.tools import search_jobs
 
 VERY_FEW = 5
+MAX_DAYS = 180
 
 run_tools = ToolNode([search_jobs], name="run_tools")
 
@@ -60,9 +61,14 @@ def broaden(state: ScoutState) -> dict:
     found = len(state["postings"])
     if retries == 1:
         titles = list(dict.fromkeys([*plan.titles, *plan.broader_titles]))
-        days = min(max(plan.max_days_old * 2, 60), 180)
+        days = min(max(plan.max_days_old * 2, 60), MAX_DAYS)
         wider = plan.model_copy(update={"titles": titles, "max_days_old": days})
         change = f"added the titles {', '.join(plan.broader_titles) or 'none'} and used {days} days"
+    elif not plan.location:
+        # The whole country is already covered, so only the date range can grow
+        days = MAX_DAYS
+        wider = plan.model_copy(update={"max_days_old": days})
+        change = f"used ads from the last {days} days"
     else:
         # With next to nothing found, or no wider area in the plan, use the whole country
         same_area = plan.broader_location == plan.location

@@ -57,6 +57,12 @@ class SearchPage(BaseModel):
     postings: list[Posting]
 
 
+def country_code(text: str) -> str:
+    """Adzuna uses ISO codes, where the UK is 'gb'. Models often write 'uk'."""
+    code = text.strip().lower()
+    return {"uk": "gb", "usa": "us"}.get(code, code)
+
+
 def clean_text(value: str | None) -> str:
     """Remove HTML tags and entities and collapse whitespace."""
     text = re.sub(r"<[^>]+>", " ", html.unescape(value or ""))
@@ -112,7 +118,7 @@ class AdzunaClient:
         Searching the full text instead returns about three times as many ads, and most of
         those only mention the role in passing.
         """
-        country = country.lower()
+        country = country_code(country)
         if country not in COUNTRY_CURRENCY:
             supported = ", ".join(sorted(COUNTRY_CURRENCY))
             raise JobsApiError(f"Adzuna has no data for '{country}'. Supported: {supported}")
