@@ -8,11 +8,11 @@
     "work_mode": "any",
     "currency": null
   },
-  "summary": "In Bangalore there is strong demand for Data Analysts, with 61 recent ads representing at least 63 live listings and 54 employers hiring. Pay is rarely disclosed, only 6 of 61 ads (10%) mention salary, with a median of INR 1,475,000 a year. SQL is the most frequently required skill, appearing in 48 of 63 live ads (76%).",
+  "summary": "Demand for Data Analyst roles in Bangalore is strong, with 61 relevant ads analysed (a sample of at least 63 live ads) and 54 different employers hiring. Only 6 of 61 ads (10%) disclose pay, and the median stated salary is INR 1,475,000 a year (middle 50% INR 1,188,000-INR 1,575,000). SQL is the most frequently required skill, appearing in 48 of 63 live ads (76%).",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "61 relevant ads were analysed, representing a sample of at least 63 live listings, showing a healthy pool of opportunities.",
+      "finding": "61 relevant and unique ads were analysed for Bangalore, representing a sample of at least 63 live ads.",
       "confidence": "High",
       "confidence_reason": "based on 61 ads",
       "postings_count": 61,
@@ -82,7 +82,7 @@
     },
     {
       "dimension": "demand",
-      "finding": "22 of 61 ads (36%) were posted in the last 7 days, meaning the market is very active.",
+      "finding": "22 of 61 ads (36%) were posted in the last 7 days, with the typical ad being 9 days old.",
       "confidence": "High",
       "confidence_reason": "based on 61 ads",
       "postings_count": 61,
@@ -113,7 +113,7 @@
     },
     {
       "dimension": "demand",
-      "finding": "54 different employers are hiring, indicating broad demand across companies.",
+      "finding": "54 different employers are hiring, with Eurofins GSC IT DC posting 3 ads, Smiths Detection and Cisco each posting 2.",
       "confidence": "High",
       "confidence_reason": "based on 61 ads",
       "postings_count": 61,
@@ -183,7 +183,7 @@
     },
     {
       "dimension": "compensation",
-      "finding": "Only 6 of 61 ads (10%) disclose pay, so salary information is scarce.",
+      "finding": "Only 6 of 61 ads (10%) state their pay.",
       "confidence": "High",
       "confidence_reason": "based on 61 ads",
       "postings_count": 61,
@@ -198,7 +198,7 @@
     },
     {
       "dimension": "compensation",
-      "finding": "The median stated pay is INR 1,475,000 a year, with the middle 50% ranging from INR 1,188,000 to INR 1,575,000.",
+      "finding": "The median stated pay is INR 1,475,000 a year and the middle 50% range is INR 1,188,000 to INR 1,575,000.",
       "confidence": "Low",
       "confidence_reason": "based on 6 ads",
       "postings_count": 6,
@@ -213,7 +213,7 @@
     },
     {
       "dimension": "skills",
-      "finding": "SQL is mentioned in 48 of 63 live ads (76%), making it the top-required skill.",
+      "finding": "SQL is mentioned in 48 of 63 live ads (76%).",
       "confidence": "High",
       "confidence_reason": "based on 63 ads",
       "postings_count": 63,
@@ -270,7 +270,7 @@
     },
     {
       "dimension": "skills",
-      "finding": "Python appears in 35 of 63 live ads (56%), showing strong demand for programming ability.",
+      "finding": "Python is mentioned in 35 of 63 live ads (56%).",
       "confidence": "High",
       "confidence_reason": "based on 63 ads",
       "postings_count": 63,
@@ -327,9 +327,9 @@
     "lead_skills": [
       "SQL",
       "Python",
-      "governance",
       "Excel",
-      "Power BI"
+      "Power BI",
+      "data quality"
     ]
   },
   "hiring_outlook": {
@@ -344,13 +344,14 @@
     "searches": [
       "Data Analyst, Bangalore (in), last 30 days: 63 live ads",
       "Business Data Analyst, Bangalore (in), last 30 days: 2 live ads",
-      "Data Insights Analyst, Bangalore (in), last 30 days: 1 live ad"
+      "Data Insights Analyst, Bangalore (in), last 30 days: 1 live ad",
+      "Data Reporting Analyst, Bangalore (in), last 30 days: 5 live ads"
     ],
     "times_broadened": 0,
     "assumptions": [],
     "warnings": []
   },
-  "generated_at": "2026-12-13T12:41:28.187422Z",
+  "generated_at": "2026-12-13T12:47:54.120857Z",
   "data_source": "The Adzuna API, https://www.adzuna.com",
   "sources": [
     {
