@@ -15,7 +15,7 @@ def _words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9+#]+", text.lower())
 
 
-def _key_words(title: str) -> set[str]:
+def key_words(title: str) -> set[str]:
     """Words that define the role, with a light plural trim so 'analysts' matches 'analyst'."""
     words = [w for w in _words(title) if w not in IGNORED_WORDS]
     return {w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words}
@@ -23,8 +23,8 @@ def _key_words(title: str) -> set[str]:
 
 def title_matches(title: str, variants: list[str]) -> bool:
     """True when the title contains every key word of at least one variant."""
-    words = _key_words(title)
-    return any(wanted and wanted <= words for wanted in map(_key_words, variants))
+    words = key_words(title)
+    return any(wanted and wanted <= words for wanted in map(key_words, variants))
 
 
 def dedupe(postings: list[Posting]) -> list[Posting]:

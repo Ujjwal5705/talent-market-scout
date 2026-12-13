@@ -45,6 +45,12 @@ def test_model_is_told_how_far_it_is():
     assert "Titles not searched yet: Reporting Analyst." in first.content
 
 
+def test_titles_wider_than_the_role_are_dropped():
+    plan = PLAN.model_copy(update={"titles": ["Analyst", "Data Analyst", "Insights Analyst"]})
+    _, _, result = start(FakeLLM(plan=plan), FakeJobs(plenty))
+    assert result["plan"].titles == ["Data Analyst", "Insights Analyst"]
+
+
 def test_repeated_search_does_not_hit_the_api_again():
     class Stubborn(FakeLLM):
         def call_tools(self, messages, tools, *, force):

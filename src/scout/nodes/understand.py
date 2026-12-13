@@ -6,6 +6,7 @@ from pydantic import ValidationError
 
 from scout.adzuna import COUNTRY_CURRENCY
 from scout.context import ScoutContext
+from scout.matching import key_words
 from scout.prompts import CHECK_REQUEST, MERGE_ANSWERS, PLAN_SEARCH
 from scout.schemas import (
     AnswerMerge,
@@ -20,7 +21,14 @@ from scout.state import ScoutState
 MAX_QUESTIONS = 3
 DEFAULT_TARGET = 100
 MAX_TARGET = 400
-EDITABLE_PLAN_FIELDS = ("titles", "location", "country", "max_days_old", "target_postings")
+EDITABLE_PLAN_FIELDS = (
+    "titles",
+    "location",
+    "country",
+    "max_days_old",
+    "target_postings",
+    "remote_only",
+)
 
 
 def check_request(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:
@@ -82,12 +90,20 @@ def plan_search(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:
         PLAN_SEARCH.format(target=DEFAULT_TARGET),
         state["request"].model_dump_json(),
     )
-    return {"plan": _tidy(plan, state["request"])}
+    mode = state["request"].work_mode
+    notes = []
+    if mode in ("hybrid", "onsite"):
+        notes = [f"The jobs API cannot filter for {mode} work, so all ads were included."]
+    elif mode == "remote":
+        notes = ["Remote means the ad mentions remote work. The jobs API has no exact filter."]
+    return {"plan": _tidy(plan, state["request"]), "assumptions": notes}
 
 
 def _tidy(plan: SearchPlan, request: HiringRequest) -> SearchPlan:
     """Keep the plan inside sane limits whatever the model or the user wrote."""
     titles = list(dict.fromkeys(t.strip() for t in plan.titles if t.strip()))
+    # "Nurse" instead of "Registered Nurse" would let in dental and veterinary nurses
+    titles = [t for t in titles if not key_words(t) < key_words(request.role)]
     # One general word such as "Engineer" would match every kind of engineer
     broader = [
         t for t in plan.broader_titles if len(t.split()) > 1 or len(request.role.split()) == 1

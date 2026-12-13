@@ -35,6 +35,7 @@ def _describe(plan: SearchPlan) -> str:
         f"Location: {plan.location or 'whole country'}\n"
         f"Country: {plan.country}\n"
         f"Posted in the last {plan.max_days_old} days\n"
+        f"Remote only: {'yes' if plan.remote_only else 'no'}\n"
         f"Target: {plan.target_postings} postings"
     )
 

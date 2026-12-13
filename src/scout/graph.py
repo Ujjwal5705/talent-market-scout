@@ -9,11 +9,15 @@ from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from langgraph.store.base import BaseStore
+from langgraph.types import Send
 from pydantic import BaseModel
 
 from scout import schemas
 from scout.context import ScoutContext
+from scout.nodes.analyse import analyse_batch, make_batches
 from scout.nodes.gather import broaden, collect, run_tools, search_agent
+from scout.nodes.report import compute_stats, write_brief
+from scout.nodes.skills import check_skills
 from scout.nodes.understand import (
     ask_user,
     check_request,
@@ -54,13 +58,19 @@ def keep_searching(state: ScoutState) -> Literal["search_agent", "collect"]:
     return "collect" if found >= plan.target_postings else "search_agent"
 
 
-def enough_postings(state: ScoutState) -> Literal["broaden", "analyse", "stop"]:
+def enough_postings(state: ScoutState) -> Literal["broaden", "stop", "check_skills"] | list[Send]:
+    """Widen the search, give up, or start one analysis branch per batch of postings."""
     results = search_results(state["messages"])
     if not any(not r.error or r.postings for r in results):
         return "stop"  # every search failed, so there is no market to describe
     if len(state["postings"]) < MIN_POSTINGS and state.get("retries", 0) < MAX_RETRIES:
         return "broaden"
-    return "analyse"
+    role = state["request"].role
+    batches = make_batches(state["postings"])
+    # With no postings there is nothing to read, but the brief still has to say so
+    return [
+        Send("analyse_batch", {"role": role, "postings": batch}) for batch in batches
+    ] or "check_skills"
 
 
 def memory_saver() -> MemorySaver:
@@ -85,6 +95,10 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None, store: BaseStor
     graph.add_node("run_tools", run_tools)
     graph.add_node("collect", collect)
     graph.add_node("broaden", broaden)
+    graph.add_node("analyse_batch", analyse_batch)
+    graph.add_node("check_skills", check_skills)
+    graph.add_node("compute_stats", compute_stats)
+    graph.add_node("write_brief", write_brief)
 
     graph.add_edge(START, "check_request")
     graph.add_conditional_edges("check_request", is_request_clear)
@@ -95,8 +109,19 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None, store: BaseStor
     graph.add_conditional_edges("search_agent", did_model_call_a_tool)
     graph.add_conditional_edges("run_tools", keep_searching)
     graph.add_conditional_edges(
-        "collect", enough_postings, {"broaden": "broaden", "analyse": END, "stop": END}
+        "collect",
+        enough_postings,
+        {
+            "broaden": "broaden",
+            "analyse_batch": "analyse_batch",
+            "check_skills": "check_skills",
+            "stop": END,
+        },
     )
     graph.add_edge("broaden", "search_agent")
+    graph.add_edge("analyse_batch", "check_skills")  # runs once, after the last batch
+    graph.add_edge("check_skills", "compute_stats")
+    graph.add_edge("compute_stats", "write_brief")
+    graph.add_edge("write_brief", END)
 
     return graph.compile(checkpointer=checkpointer or memory_saver(), store=store)
