@@ -26,15 +26,33 @@ def test_any_variant_is_enough():
     assert title_matches("BI Analyst", ["Data Analyst", "BI Analyst"])
 
 
-def test_dedupe_by_id_and_by_content():
-    jobs = [job("1"), job("1"), job("2", title="data analyst"), job("3", company="Other")]
-    assert [p.id for p in dedupe(jobs)] == ["1", "3"]
+def ids(*jobs):
+    return [p.id for p in dedupe(list(jobs))]
 
 
-def test_missing_company_compares_description():
-    jobs = [
-        job("1", company=None, description="SQL role"),
-        job("2", company=None, description="SQL role"),
-        job("3", company=None, description="Excel role"),
-    ]
-    assert [p.id for p in dedupe(jobs)] == ["1", "3"]
+def test_dedupe_by_id():
+    assert ids(job("1"), job("1"), job("2", company="Other")) == ["1", "2"]
+
+
+def test_same_ad_under_another_employer_name_is_a_duplicate():
+    text = "Imagine next. We build bridges."
+    assert ids(
+        job("1", company="Parsons", location="Houston, Harris County", description=text),
+        job("2", company="Parsons Corporation", location="Midtown, Houston", description=text),
+    ) == ["1"]
+
+
+def test_same_ad_in_two_cities_is_kept():
+    text = "Join our cloud team."
+    assert ids(
+        job("1", location="Dallas, Dallas County", description=text),
+        job("2", location="Austin, Travis County", description=text),
+    ) == ["1", "2"]
+
+
+def test_same_title_with_other_text_is_kept():
+    assert ids(job("1", description="SQL role"), job("2", description="Excel role")) == ["1", "2"]
+
+
+def test_ads_without_text_fall_back_to_the_employer():
+    assert ids(job("1"), job("2", title="data analyst"), job("3", company="Other")) == ["1", "3"]

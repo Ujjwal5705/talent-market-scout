@@ -50,7 +50,7 @@ def make_postings(count, title="Data Analyst", start=0, **kwargs):
             title=title,
             company=f"Company {i}",
             location="Bangalore",
-            description="SQL and Python",
+            description=f"Company {i} needs SQL and Python",
             currency="INR",
             **kwargs,
         )

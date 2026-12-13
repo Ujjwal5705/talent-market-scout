@@ -1,6 +1,7 @@
 """Remove duplicate postings and decide which ones are really about the requested role."""
 
 import re
+from collections import defaultdict
 
 from scout.schemas import Posting
 
@@ -9,6 +10,10 @@ IGNORED_WORDS = {
     "senior", "sr", "junior", "jr", "lead", "principal", "staff", "entry", "level", "mid",
     "i", "ii", "iii", "iv", "remote", "hybrid", "onsite", "the", "a", "of", "and", "for",
 }  # fmt: skip
+
+
+OPENING_LENGTH = 200
+VAGUE_PLACE_WORDS = {"county", "city", "greater", "north", "south", "east", "west"}
 
 
 def _words(text: str) -> list[str]:
@@ -30,18 +35,22 @@ def title_matches(title: str, variants: list[str]) -> bool:
 def dedupe(postings: list[Posting]) -> list[Posting]:
     """Keep one copy of each job.
 
-    The same job often appears several times with a new id because it was sent to more than
-    one publisher, so we also compare title, company and location. When the company is
-    missing we compare the description instead.
+    The same job often appears again with a new id, or with another version of the employer name
+    such as "Parsons" and "Parsons Corporation". Two ads are the same when the title and the
+    opening text match and they are in the same city. The same job in two cities counts twice.
     """
-    seen: set[tuple] = set()
+    ids: set[str] = set()
+    places: dict[tuple[str, str], list[set[str]]] = defaultdict(list)
     unique = []
     for posting in postings:
-        title = " ".join(_words(posting.title))
-        place = " ".join(_words(posting.location or ""))
-        source = posting.company or posting.description[:200]
-        keys = {("id", posting.id), ("ad", title, " ".join(_words(source)), place)}
-        if keys.isdisjoint(seen):
-            unique.append(posting)
-        seen |= keys
+        if posting.id in ids:
+            continue
+        ids.add(posting.id)
+        text = posting.description[:OPENING_LENGTH] or posting.company or posting.id
+        ad = (" ".join(_words(posting.title)), " ".join(_words(text)))
+        place = set(_words(posting.location or "")) - VAGUE_PLACE_WORDS
+        if any(place & other or place == other for other in places[ad]):
+            continue
+        places[ad].append(place)
+        unique.append(posting)
     return unique
