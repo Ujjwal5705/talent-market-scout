@@ -1,0 +1,24 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# local run data
+.cache/
+runs/
+*.sqlite*
+
+# editor and os
+.DS_Store
+.vscode/
+.idea/
+
+# the assessment brief is confidential
+*.pdf
