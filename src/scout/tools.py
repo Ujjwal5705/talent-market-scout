@@ -49,8 +49,11 @@ def search_jobs(
         result.repeated = True
         return _summary(result, runtime.state), result
 
-    pages = ceil(max(PAGE_SIZE, min(max_results, MAX_RESULTS)) / PAGE_SIZE)
-    for page in range(1, pages + 1):
+    # The model sometimes asks for fewer postings than are still missing from the target
+    plan = runtime.state["plan"]
+    missing = plan.target_postings - len(relevant_postings(earlier, plan))
+    wanted = min(max(max_results, missing, PAGE_SIZE), MAX_RESULTS)
+    for page in range(1, ceil(wanted / PAGE_SIZE) + 1):
         try:
             found = runtime.context.jobs.search(
                 title, location, country, max_days_old, page, remote_only=remote_only

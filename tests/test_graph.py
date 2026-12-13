@@ -51,6 +51,11 @@ def test_titles_wider_than_the_role_are_dropped():
     assert result["plan"].titles == ["Data Analyst", "Insights Analyst"]
 
 
+def test_search_fetches_what_is_missing_even_when_the_model_asks_for_less():
+    _, _, result = start(FakeLLM(max_results=50), FakeJobs(plenty))
+    assert len(result["postings"]) == 100
+
+
 def test_repeated_search_does_not_hit_the_api_again():
     class Stubborn(FakeLLM):
         def call_tools(self, messages, tools, *, force):
