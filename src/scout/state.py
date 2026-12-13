@@ -14,6 +14,7 @@ from scout.schemas import (
     Posting,
     QuestionAnswer,
     SearchPlan,
+    SkillCount,
 )
 
 
@@ -35,6 +36,8 @@ class ScoutState(TypedDict, total=False):
 
     # Analysis. Parallel batches all write here, so the lists are joined instead of replaced
     analysed: Annotated[list[AnalysedPosting], add]
+    skill_counts: list[SkillCount]
+    skill_postings: list[Posting]  # ads found by the skill check, kept as evidence
     stats: MarketStats
 
     # Output

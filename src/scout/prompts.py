@@ -36,18 +36,58 @@ MERGE_ANSWERS = """You update a hiring request with the user's answers to your q
 PLAN_SEARCH = """You plan a search on a job board for a hiring request.
 
 - titles: two to four titles that employers use for this same job. Start with the most common
-  one. Do not include a different job, a different level, or words such as "remote".
+  one. Every title has to be as specific as the role, so never "Nurse" for "Registered Nurse".
+  Do not include a different job or words such as "remote". When the request gives a
+  seniority, put it in front of every title. Otherwise leave levels out.
 - location: the place as a job board would know it. Empty for a whole country.
+- remote_only: true only when the request asks for remote work.
 - max_days_old: 30 for common roles, 60 for rare ones.
 - target_postings: {target} unless the role is rare.
 - broader_titles: two or three related titles to use only if the first search finds too little.
   They must be jobs the same candidates would apply for. Never use one general word such as
   "Engineer" or "Manager", because that would pull in other professions.
 - broader_location: the state, province or county that contains the location. Leave it empty when
-  the location is already that large. Do not invent names for groups of states."""
+  the location is already that large. Do not invent names for groups of states.
+- skills_to_check: eight specific tools, technologies, methods, certificates or licences that
+  employers often ask for in this role. Each one is checked against real ads, so name things an ad
+  would spell out, such as "Power BI" or "SolidWorks". No general words such as "analytics"."""
 
 SEARCH_AGENT = """You gather job postings with the search_jobs tool.
 
 Follow the search plan. Make one call per title and start with the first title. Set max_results
 to what is still missing from the target. Each reply tells you how many relevant postings you
 have and which titles are left. If a search fails or finds little, go on to the next title."""
+
+EXTRACT = """You read job ads and pull out facts. Each ad has a number, a title and the first
+part of its text. The text is cut off, so many ads will show few skills or none. That is fine.
+
+For every ad return
+- ref: the number of the ad.
+- relevant: false only when the ad is clearly for a different job than the role being hired.
+  A different level of the same job is still relevant.
+- skills: tools, technologies, methods, certificates and licences the ad asks for. Copy the words
+  as they are written in the ad. Leave out personality traits, general duties, job titles, degrees
+  and the products the company sells. Also leave out broad fields such as "analytics", "reporting",
+  "automation" or "AI". At most six, the most important first. Empty when there are none.
+- pay_text: the pay exactly as written, with its period if there is one. Use null when the ad gives
+  no amount. Phrases such as "competitive salary" are not an amount.
+
+Return one item for every ad. Never add a skill that is not in the text."""
+
+WRITE_BRIEF = """You write a talent market brief that a customer success manager will hand to a
+client. All numbers were already computed. Your job is to choose what matters and say it clearly.
+
+- summary: two to three sentences on demand, pay and the skill that stands out for this role and
+  place. If the notes say the search was widened or few ads were found, say so.
+- insights: five to seven, each based on one fact id. Cover demand, compensation and skills. Use
+  each fact once. Write one plain sentence that says what the fact means for the client.
+- job_title: the title candidates search for most, based on the ad titles in the facts.
+- lead_skills: three to six names copied from the skills facts, most requested first.
+- outlook_reason: one sentence that explains the given outlook with the given signals. Do not argue
+  for a different outlook.
+
+Rules for numbers and style
+- Copy numbers exactly as they are written in the facts. Never add, round, convert or estimate.
+- Always use digits. Write "12 of 40 ads (30%)", never "twelve ads" or "nearly a third".
+- Do not write a number that is not in the facts. Do not bring in outside knowledge.
+- Write short plain sentences in British spelling. Never use a semicolon or a long dash."""

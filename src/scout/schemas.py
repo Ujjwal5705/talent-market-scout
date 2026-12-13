@@ -67,8 +67,10 @@ class SearchPlan(LLMModel):
     country: str = Field(description="Two letter ISO country code in lower case")
     max_days_old: int = Field(description="Only postings from the last N days")
     target_postings: int = Field(description="How many postings to aim for")
+    remote_only: bool = Field(description="True only when the request asks for remote work")
     broader_titles: list[str] = Field(description="Wider titles to try if too few postings")
     broader_location: str = Field(description="Wider area to try, empty for whole country")
+    skills_to_check: list[str] = Field(description="Skills to look for in the full ad text")
 
 
 class ExtractedPosting(LLMModel):
@@ -139,13 +141,24 @@ class AnalysedPosting(BaseModel):
     pay_text: str | None = None
 
 
+class SkillCount(BaseModel):
+    """How many ads ask for one skill."""
+
+    name: str
+    count: int
+    out_of: int  # how many ads were checked
+    posting_ids: list[str]  # at most one page of ids when the count comes from a search
+    source: Literal["full text", "snippet"]
+
+
 class Fact(BaseModel):
     """A computed statement with the postings behind it. Insights can only point at facts."""
 
     id: str
     dimension: Dimension
     text: str
-    posting_ids: list[str]
+    postings_count: int  # how many postings the statement was measured on
+    posting_ids: list[str]  # the ones that match it, for example the ads that mention SQL
     confidence: Confidence
     confidence_reason: str
 
@@ -163,7 +176,8 @@ class MarketStats(BaseModel):
     relevant_count: int
     facts: list[Fact]
     salary_band: SalaryBand | None
-    top_skills: list[tuple[str, int]]
+    salary_note: str
+    skills: list[SkillCount]
     outlook: Outlook
     outlook_signals: list[str]
 
@@ -173,8 +187,8 @@ class Insight(BaseModel):
     finding: str
     confidence: Confidence
     confidence_reason: str
-    postings_count: int
-    posting_ids: list[str]
+    postings_count: int  # how many postings the finding was measured on
+    posting_ids: list[str]  # the ones that match it, listed in MarketBrief.sources
 
 
 class Recommendations(BaseModel):
@@ -198,10 +212,22 @@ class RunNotes(BaseModel):
     questions_and_answers: list[QuestionAnswer]
     postings_fetched: int
     postings_analysed: int
+    postings_relevant: int  # analysed and confirmed to be about this role
     searches: list[str]
     times_broadened: int
     assumptions: list[str]
     warnings: list[str]
+
+
+class SourcePosting(BaseModel):
+    """Enough to find the original ad again."""
+
+    id: str
+    title: str
+    company: str | None
+    location: str | None
+    posted: datetime | None
+    url: str | None
 
 
 class MarketBrief(BaseModel):
@@ -213,3 +239,4 @@ class MarketBrief(BaseModel):
     run_notes: RunNotes
     generated_at: datetime
     data_source: str = "The Adzuna API, https://www.adzuna.com"
+    sources: list[SourcePosting]
