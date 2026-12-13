@@ -137,16 +137,21 @@ class ScoutLLM:
         return self._run(call, size // 4 + expected_output, bulk)
 
     def call_tools(self, messages: list[BaseMessage], tools: list, *, force: bool) -> AIMessage:
-        """Let the model decide which tool to call. With force it has to call one."""
+        """Let the model decide which tool to call. With force it has to call one.
+
+        Picking the next search is an easy decision, so either model may do it.
+        """
 
         def call(lane: ModelLane, problem: str) -> tuple[AIMessage, AIMessage]:
             extra = [HumanMessage(f"That tool call was rejected. {problem}")] if problem else []
-            bound = lane.model.bind_tools(tools, tool_choice="any" if force else "auto")
+            bound = lane.model.bind_tools(
+                tools, tool_choice="any" if force else "auto", reasoning_effort="low"
+            )
             reply = bound.invoke([*messages, *extra])
             return reply, reply
 
         size = sum(len(str(m.content)) for m in messages)
-        return self._run(call, size // 4 + 600, bulk=False)
+        return self._run(call, size // 4 + 500, bulk=True)
 
     def _run(self, call: Callable, tokens: int, bulk: bool):
         failures: dict[str, int] = defaultdict(int)

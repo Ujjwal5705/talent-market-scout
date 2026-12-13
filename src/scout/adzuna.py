@@ -90,15 +90,20 @@ class AdzunaClient:
         self._sleep = sleep or time.sleep
 
     def search(
-        self, what: str, where: str, country: str, max_days_old: int, page: int = 1
+        self, title: str, where: str, country: str, max_days_old: int, page: int = 1
     ) -> SearchPage:
+        """Fetch one page of ads that have every word of the title in their own title.
+
+        Searching the full text instead returns about three times as many ads, and most of
+        those only mention the role in passing.
+        """
         country = country.lower()
         if country not in COUNTRY_CURRENCY:
             supported = ", ".join(sorted(COUNTRY_CURRENCY))
             raise JobsApiError(f"Adzuna has no data for '{country}'. Supported: {supported}")
         params = {
             **self._auth,
-            "what": what,
+            "title_only": title,
             "max_days_old": max_days_old,
             "results_per_page": PAGE_SIZE,
             "content-type": "application/json",

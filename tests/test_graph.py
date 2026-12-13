@@ -6,6 +6,7 @@ from scout.adzuna import JobsApiError
 from scout.context import ScoutContext
 from scout.graph import build_graph
 from scout.schemas import AnswerMerge, RequestCheck
+from scout.search_log import search_results
 
 CONFIG = {"configurable": {"thread_id": "test"}}
 
@@ -25,6 +26,36 @@ def test_clear_request_never_pauses():
     assert "__interrupt__" not in result
     assert len(result["postings"]) == 120
     assert result.get("retries", 0) == 0
+
+
+def test_saved_run_can_be_read_back_from_the_checkpoint():
+    graph, _, _ = start(FakeLLM(), FakeJobs(plenty))
+    saved = graph.get_state(CONFIG).values
+    assert saved["plan"] == PLAN
+    assert len(saved["postings"]) == 120
+    assert search_results(saved["messages"])[0].title == "Data Analyst"
+
+
+def test_model_is_told_how_far_it_is():
+    plan = PLAN.model_copy(update={"titles": ["Data Analyst", "Reporting Analyst"]})
+    jobs = FakeJobs(lambda title, place: make_postings(20, title))
+    _, _, result = start(FakeLLM(plan=plan), jobs)
+    first = next(m for m in result["messages"] if m.type == "tool")
+    assert "Relevant and unique so far: 20 of 100." in first.content
+    assert "Titles not searched yet: Reporting Analyst." in first.content
+
+
+def test_repeated_search_does_not_hit_the_api_again():
+    class Stubborn(FakeLLM):
+        def call_tools(self, messages, tools, *, force):
+            reply = super().call_tools(messages[:2], tools, force=force)
+            reply.tool_calls[0]["id"] = f"call-{self.tool_rounds}"
+            return reply
+
+    jobs = FakeJobs(lambda *_: make_postings(40))
+    _, _, result = start(Stubborn(), jobs)
+    assert len(jobs.searches) == 1
+    assert len(result["postings"]) == 40
 
 
 def test_unclear_request_pauses_and_resumes_on_the_same_thread():
@@ -85,6 +116,18 @@ def test_too_few_postings_broadens_twice_then_continues():
     assert len(result["assumptions"]) == 2
 
 
+def test_every_title_is_searched_again_after_broadening():
+    jobs = FakeJobs(lambda title, place: make_postings(3, title))
+    start(FakeLLM(), jobs)
+    assert [(title, place) for title, place, _ in jobs.searches] == [
+        ("Data Analyst", "Bangalore"),
+        ("Data Analyst", "Bangalore"),  # same title, wider date range
+        ("Business Analyst", "Bangalore"),
+        ("Data Analyst", "Karnataka"),
+        ("Business Analyst", "Karnataka"),
+    ]
+
+
 def test_broadening_stops_once_there_are_enough():
     def find(title, place):
         return make_postings(60 if title == "Business Analyst" else 2, title)
@@ -105,3 +148,4 @@ def test_no_postings_at_all_still_finishes():
     _, _, result = start(FakeLLM(), FakeJobs(lambda *_: []))
     assert result["postings"] == []
     assert result["retries"] == 2
+    assert result["plan"].location == ""  # nothing nearby, so the whole country was tried

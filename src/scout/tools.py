@@ -1,22 +1,20 @@
 """The jobs API as a LangChain tool."""
 
+from math import ceil
+
 from langchain.tools import ToolRuntime, tool
-from pydantic import BaseModel
 
 from scout.adzuna import PAGE_SIZE, JobsApiError
 from scout.context import ScoutContext
-from scout.schemas import Posting
+from scout.search_log import (
+    SearchResult,
+    current_round,
+    relevant_postings,
+    search_results,
+    titles_left,
+)
 
-MAX_PAGES = 5
-
-
-class SearchResult(BaseModel):
-    """The full result of one tool call. Nodes read this, the model only sees a summary."""
-
-    query: str
-    total_matches: int = 0
-    postings: list[Posting] = []
-    error: str | None = None
+MAX_RESULTS = 250
 
 
 @tool(response_format="content_and_artifact")
@@ -25,7 +23,7 @@ def search_jobs(
     location: str,
     country: str,
     max_days_old: int,
-    pages: int,
+    max_results: int,
     runtime: ToolRuntime[ScoutContext],
 ) -> tuple[str, SearchResult]:
     """Search live job postings on Adzuna.
@@ -35,11 +33,15 @@ def search_jobs(
         location: City, state or region. Use an empty string for the whole country.
         country: Two letter country code in lower case, for example "in", "us" or "gb".
         max_days_old: Only return postings from the last N days.
-        pages: How many pages of 50 postings to fetch, from 1 to 5.
+        max_results: How many postings to fetch for this title, from 50 to 250.
     """
-    pages = max(1, min(pages, MAX_PAGES))
-    place = location or "whole country"
-    result = SearchResult(query=f"{title}, {place} ({country}), last {max_days_old} days")
+    query = f"{title}, {location or 'whole country'} ({country}), last {max_days_old} days"
+    result = SearchResult(title=title, query=query)
+    if any(r.query.lower() == query.lower() for r in search_results(runtime.state["messages"])):
+        result.repeated = True
+        return _summary(result, runtime.state), result
+
+    pages = ceil(max(PAGE_SIZE, min(max_results, MAX_RESULTS)) / PAGE_SIZE)
     for page in range(1, pages + 1):
         try:
             found = runtime.context.jobs.search(title, location, country, max_days_old, page)
@@ -51,16 +53,26 @@ def search_jobs(
         result.postings += found.postings
         if len(found.postings) < PAGE_SIZE:
             break
-    return _summary(result), result
+    return _summary(result, runtime.state), result
 
 
-def _summary(result: SearchResult) -> str:
-    """A short text for the model. Sending every posting back would burn the token allowance."""
+def _summary(result: SearchResult, state: dict) -> str:
+    """A short progress note for the model.
+
+    Sending every posting back would burn the token allowance. Without the progress line the
+    model tends to stop after the first title.
+    """
     lines = []
     if result.error:
         lines.append(f"Search problem: {result.error}")
-    lines.append(f"Fetched {len(result.postings)} of {result.total_matches} matches.")
-    titles = list(dict.fromkeys(p.title for p in result.postings))[:5]
-    if titles:
-        lines.append("Example titles: " + " | ".join(titles))
+    if result.repeated:
+        lines.append("You already made this search, so it was skipped. Try another title.")
+    else:
+        lines.append(f"Fetched {len(result.postings)} of {result.total_matches} matches.")
+
+    plan, messages = state["plan"], state["messages"]
+    relevant = len(relevant_postings([*search_results(messages), result], plan))
+    lines.append(f"Relevant and unique so far: {relevant} of {plan.target_postings}.")
+    left = titles_left([*search_results(current_round(messages)), result], plan)
+    lines.append(f"Titles not searched yet: {', '.join(left) or 'none'}.")
     return "\n".join(lines)

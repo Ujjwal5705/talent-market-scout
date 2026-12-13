@@ -1,24 +1,19 @@
 """The graph. Every routing decision is a small function in this file."""
 
+import inspect
 from typing import Literal
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from langgraph.store.base import BaseStore
+from pydantic import BaseModel
 
+from scout import schemas
 from scout.context import ScoutContext
-from scout.nodes.gather import (
-    MAX_CALLS_PER_ROUND,
-    broaden,
-    calls_this_round,
-    collect,
-    relevant_postings,
-    run_tools,
-    search_agent,
-    search_results,
-)
+from scout.nodes.gather import broaden, collect, run_tools, search_agent
 from scout.nodes.understand import (
     ask_user,
     check_request,
@@ -26,10 +21,12 @@ from scout.nodes.understand import (
     plan_search,
     review_plan,
 )
+from scout.search_log import current_round, relevant_postings, search_results, titles_left
 from scout.state import ScoutState
 
 MIN_POSTINGS = 30
 MAX_RETRIES = 2
+SPARE_CALLS = 2  # room for a repeated or failed search in each round
 
 
 def is_request_clear(state: ScoutState) -> Literal["ask_user", "plan_search"]:
@@ -47,14 +44,14 @@ def did_model_call_a_tool(state: ScoutState) -> Literal["run_tools", "collect"]:
 
 
 def keep_searching(state: ScoutState) -> Literal["search_agent", "collect"]:
-    """Skip another model call when the target is met or this round used up its calls."""
-    found = len(relevant_postings(state["messages"], state["plan"]))
-    done = found >= state["plan"].target_postings
-    return (
-        "collect"
-        if done or calls_this_round(state["messages"]) >= MAX_CALLS_PER_ROUND
-        else "search_agent"
-    )
+    """Go back to the model until the target is met or every title in the plan was searched."""
+    messages, plan = state["messages"], state["plan"]
+    this_round = search_results(current_round(messages))
+    out_of_calls = len(this_round) >= len(plan.titles) + SPARE_CALLS
+    if out_of_calls or not titles_left(this_round, plan):
+        return "collect"
+    found = len(relevant_postings(search_results(messages), plan))
+    return "collect" if found >= plan.target_postings else "search_agent"
 
 
 def enough_postings(state: ScoutState) -> Literal["broaden", "analyse", "stop"]:
@@ -64,6 +61,16 @@ def enough_postings(state: ScoutState) -> Literal["broaden", "analyse", "stop"]:
     if len(state["postings"]) < MIN_POSTINGS and state.get("retries", 0) < MAX_RETRIES:
         return "broaden"
     return "analyse"
+
+
+def memory_saver() -> MemorySaver:
+    """A checkpointer that may only rebuild our own models when it loads a saved run."""
+    allowed = [
+        (schemas.__name__, name)
+        for name, item in vars(schemas).items()
+        if inspect.isclass(item) and issubclass(item, BaseModel) and item is not BaseModel
+    ]
+    return MemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=allowed))
 
 
 def build_graph(checkpointer: BaseCheckpointSaver | None = None, store: BaseStore | None = None):
@@ -92,4 +99,4 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None, store: BaseStor
     )
     graph.add_edge("broaden", "search_agent")
 
-    return graph.compile(checkpointer=checkpointer or MemorySaver(), store=store)
+    return graph.compile(checkpointer=checkpointer or memory_saver(), store=store)

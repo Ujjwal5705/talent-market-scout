@@ -88,9 +88,14 @@ def plan_search(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:
 def _tidy(plan: SearchPlan, request: HiringRequest) -> SearchPlan:
     """Keep the plan inside sane limits whatever the model or the user wrote."""
     titles = list(dict.fromkeys(t.strip() for t in plan.titles if t.strip()))
+    # One general word such as "Engineer" would match every kind of engineer
+    broader = [
+        t for t in plan.broader_titles if len(t.split()) > 1 or len(request.role.split()) == 1
+    ]
     return plan.model_copy(
         update={
             "titles": titles[:5] or [request.role],
+            "broader_titles": broader,
             "country": plan.country.strip().lower(),
             "max_days_old": min(max(plan.max_days_old, 1), 180),
             "target_postings": min(max(plan.target_postings, 10), MAX_TARGET),

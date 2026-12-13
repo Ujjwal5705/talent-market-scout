@@ -79,12 +79,13 @@ class FakeLLM:
         done = sum(m.type == "tool" for m in messages[since:])
         if done >= len(titles):
             return AIMessage("Done")
+        days = int(plan.split("last ")[1].split(" days")[0])
         args = {
             "title": titles[done],
             "location": "" if place == "whole country" else place,
             "country": "in",
-            "max_days_old": 30,
-            "pages": 5,
+            "max_days_old": days,
+            "max_results": 250,
         }
         call = {"name": "search_jobs", "args": args, "id": f"call-{self.tool_rounds}"}
         return AIMessage("", tool_calls=[call])
@@ -97,9 +98,9 @@ class FakeJobs:
         self.find = find
         self.searches = []
 
-    def search(self, what, where, country, max_days_old, page=1):
-        self.searches.append((what, where, page))
-        found = self.find(what, where)
+    def search(self, title, where, country, max_days_old, page=1):
+        self.searches.append((title, where, page))
+        found = self.find(title, where)
         if isinstance(found, Exception):
             raise found
         return SearchPage(total=len(found), postings=found[(page - 1) * 50 : page * 50])

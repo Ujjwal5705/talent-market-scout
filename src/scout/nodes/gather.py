@@ -1,51 +1,30 @@
 """Nodes that collect postings with tool calls and widen the search when needed."""
 
-from langchain_core.messages import AnyMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.prebuilt import ToolNode
 from langgraph.runtime import Runtime
 
 from scout.context import ScoutContext
-from scout.matching import dedupe, title_matches
 from scout.prompts import SEARCH_AGENT
-from scout.schemas import Posting, SearchPlan
+from scout.schemas import SearchPlan
+from scout.search_log import current_round, relevant_postings, search_results
 from scout.state import ScoutState
-from scout.tools import SearchResult, search_jobs
+from scout.tools import search_jobs
 
-MAX_CALLS_PER_ROUND = 5
+VERY_FEW = 5
 
 run_tools = ToolNode([search_jobs], name="run_tools")
 
 
-def search_results(messages: list[AnyMessage]) -> list[SearchResult]:
-    """Every search made so far, read from the tool messages."""
-    return [m.artifact for m in messages if isinstance(m, ToolMessage) and m.artifact]
-
-
-def relevant_postings(messages: list[AnyMessage], plan: SearchPlan) -> list[Posting]:
-    """Unique postings whose title matches the plan."""
-    found = [p for result in search_results(messages) for p in result.postings]
-    return [p for p in dedupe(found) if title_matches(p.title, plan.titles)]
-
-
-def calls_this_round(messages: list[AnyMessage]) -> int:
-    """Tool calls since the last instruction from us."""
-    count = 0
-    for message in reversed(messages):
-        if isinstance(message, HumanMessage):
-            break
-        count += isinstance(message, ToolMessage)
-    return count
-
-
 def search_agent(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:
-    """Let the model pick the next search. The first move of a round has to be a tool call."""
-    messages = state.get("messages") or []
+    """Let the model pick the next search. The graph decides when the searching stops."""
     opening = []
-    if not messages:
-        opening = [SystemMessage(SEARCH_AGENT), HumanMessage(_describe(state["plan"]))]
-    conversation = [*messages, *opening]
+    if not state.get("messages"):
+        opening = [HumanMessage(_describe(state["plan"]))]
+    # Older rounds are left out. The current plan and the tool replies already cover them
+    recent = current_round([*(state.get("messages") or []), *opening])
     reply = runtime.context.llm.call_tools(
-        conversation, [search_jobs], force=isinstance(conversation[-1], HumanMessage)
+        [SystemMessage(SEARCH_AGENT), *recent], [search_jobs], force=True
     )
     return {"messages": [*opening, reply]}
 
@@ -62,8 +41,9 @@ def _describe(plan: SearchPlan) -> str:
 
 def collect(state: ScoutState) -> dict:
     """Merge every search into one clean list and note anything that went wrong."""
-    postings = relevant_postings(state["messages"], state["plan"])
-    errors = {r.error for r in search_results(state["messages"]) if r.error}
+    results = search_results(state["messages"])
+    postings = relevant_postings(results, state["plan"])
+    errors = {r.error for r in results if r.error}
     known = set(state.get("warnings") or [])
     return {
         "postings": postings,
@@ -83,8 +63,9 @@ def broaden(state: ScoutState) -> dict:
         wider = plan.model_copy(update={"titles": titles, "max_days_old": days})
         change = f"added the titles {', '.join(plan.broader_titles) or 'none'} and used {days} days"
     else:
-        # When the plan has no wider area, or is already using it, go to the whole country
-        area = "" if plan.broader_location == plan.location else plan.broader_location
+        # With next to nothing found, or no wider area in the plan, use the whole country
+        same_area = plan.broader_location == plan.location
+        area = "" if same_area or found < VERY_FEW else plan.broader_location
         wider = plan.model_copy(update={"location": area})
         change = f"widened the area to {area or 'the whole country'}"
     note = f"Only {found} relevant postings were found, so the agent {change}."
