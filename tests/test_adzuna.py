@@ -12,7 +12,7 @@ JOB = {
     "company": {"display_name": "Acme"},
     "location": {"display_name": "Bangalore, Karnataka"},
     "created": "2026-12-01T10:00:00Z",
-    "redirect_url": "https://www.adzuna.in/details/42",
+    "redirect_url": "https://www.adzuna.in/land/ad/42?se=abc&utm_source=my-id",
     "salary_min": 600000,
     "salary_is_predicted": "1",
 }
@@ -43,6 +43,25 @@ def test_search_cleans_postings(client):
     assert posting.description == "SQL & Python needed"
     assert posting.salary_is_predicted is True
     assert posting.currency == "INR"
+    assert posting.url == "https://www.adzuna.in/details/42"  # our app id is removed
+
+
+@respx.mock
+@pytest.mark.parametrize(
+    ("options", "expected"),
+    [
+        ({"skill": "SQL"}, {"what": "SQL"}),
+        ({"skill": "Power BI"}, {"what_phrase": "Power BI"}),
+        ({"skill": "SQL", "remote_only": True}, {"what": "remote SQL"}),
+        ({}, {}),
+    ],
+)
+def test_full_text_filters(client, options, expected):
+    route = respx.get(URL).respond(json={"count": 0, "results": []})
+    client.search("data analyst", "Bangalore", "in", 30, **options)
+    sent = dict(route.calls.last.request.url.params)
+    assert sent["title_only"] == "data analyst"
+    assert {k: v for k, v in sent.items() if k in ("what", "what_phrase")} == expected
 
 
 @respx.mock

@@ -63,6 +63,11 @@ def clean_text(value: str | None) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def clean_link(url: str | None) -> str | None:
+    """Adzuna puts our app id in every link. Keep only the public address of the ad."""
+    return url.split("?")[0].replace("/land/ad/", "/details/") if url else None
+
+
 def parse_posting(raw: dict, currency: str) -> Posting | None:
     """Turn one API result into a Posting, or None when it has no id or title."""
     title = clean_text(raw.get("title"))
@@ -75,7 +80,7 @@ def parse_posting(raw: dict, currency: str) -> Posting | None:
         location=clean_text((raw.get("location") or {}).get("display_name")) or None,
         description=clean_text(raw.get("description")),
         created=raw.get("created"),
-        url=raw.get("redirect_url"),
+        url=clean_link(raw.get("redirect_url")),
         salary_min=raw.get("salary_min"),
         salary_max=raw.get("salary_max"),
         salary_is_predicted=str(raw.get("salary_is_predicted", "0")) == "1",
@@ -90,9 +95,19 @@ class AdzunaClient:
         self._sleep = sleep or time.sleep
 
     def search(
-        self, title: str, where: str, country: str, max_days_old: int, page: int = 1
+        self,
+        title: str,
+        where: str,
+        country: str,
+        max_days_old: int,
+        page: int = 1,
+        skill: str | None = None,
+        remote_only: bool = False,
     ) -> SearchPage:
         """Fetch one page of ads that have every word of the title in their own title.
+
+        With a skill, only ads that also mention it anywhere in their full text are matched.
+        Adzuna searches the whole ad even though it only returns the first 500 characters.
 
         Searching the full text instead returns about three times as many ads, and most of
         those only mention the role in passing.
@@ -110,6 +125,16 @@ class AdzunaClient:
         }
         if where:
             params["where"] = where
+        # There is no remote filter, so look for the word in the ad
+        words = ["remote"] if remote_only else []
+        if skill and " " in skill:
+            # The words of a longer skill can appear far apart, so they have to be together
+            params["what_phrase"] = skill
+        elif skill:
+            # A phrase search misses about a third of the ads here. Checked by hand with SQL
+            words.append(skill)
+        if words:
+            params["what"] = " ".join(words)
         data = self._get(BASE_URL.format(country=country, page=page), params)
         currency = COUNTRY_CURRENCY[country]
         parsed = (parse_posting(raw, currency) for raw in data.get("results") or [])

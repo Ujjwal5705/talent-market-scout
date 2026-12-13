@@ -1,7 +1,7 @@
 import pytest
 
 from scout.schemas import AnalysedPosting
-from scout.skills import appears_in, count_skills, skill_key
+from scout.skills import appears_in, count_skills, is_specific, skill_key
 
 
 def analysed(id, *skills):
@@ -43,7 +43,25 @@ def test_each_skill_counts_once_per_posting():
         ("C++", "Modern C++ developer", True),
         ("R", "Python or R, and SQL", True),
         ("Tableau", "SQL and Excel", False),
+        ("Expected Credit Loss (ECL)", "models for Expected Credit Loss (ECL) and", True),
     ],
 )
 def test_appears_in(skill, text, expected):
     assert appears_in(skill, text) is expected
+
+
+@pytest.mark.parametrize(
+    ("skill", "role", "expected"),
+    [
+        ("SolidWorks", "Mechanical Engineer", True),
+        ("Design", "Mechanical Engineer", False),
+        ("Data Analytics", "Data Analyst", False),
+        ("Java", "Java Developer", False),
+        ("Spring Boot", "Java Developer", True),
+        ("detailed/fabrication drawings", "Mechanical Engineer", False),
+        ("CI/CD", "Java Developer", True),
+        ("  ", "Nurse", False),
+    ],
+)
+def test_is_specific(skill, role, expected):
+    assert is_specific(skill, role) is expected

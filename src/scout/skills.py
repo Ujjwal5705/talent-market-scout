@@ -42,9 +42,9 @@ ALIASES = {
     "restapi": "restapis",
     "restfulapis": "restapis",
     "restfulapi": "restapis",
-    "registerednurse": "rnlicense",
-    "rn": "rnlicense",
     "professionalengineer": "pelicense",
+    "pe": "pelicense",
+    "peregistration": "pelicense",
     "autocadd": "autocad",
 }  # fmt: skip
 
@@ -68,8 +68,29 @@ DISPLAY = {
     "artificialintelligence": "AI",
     "cicdpipelines": "CI/CD",
     "restapis": "REST APIs",
-    "rnlicense": "RN License",
     "pelicense": "PE License",
+}
+
+
+# Words that appear in nearly every ad and tell a client nothing
+TOO_GENERAL = {
+    "ai", "artificialintelligence", "analysis", "analytics", "dataanalysis", "dataanalytics",
+    "automation", "businessintelligence", "cloud", "coding", "communication", "compliance",
+    "customerservice", "dashboards", "data", "design", "development", "documentation",
+    "engineering", "leadership", "maintenance", "management", "manufacturing", "operations",
+    "planning", "programming", "quality", "reporting", "research", "safety", "software",
+    "support", "teamwork", "testing", "training", "troubleshooting",
+}  # fmt: skip
+
+# Other common names, for searches where one spelling would miss many ads
+OTHER_NAMES = {
+    "postgresql": ["Postgres"],
+    "gcp": ["Google Cloud"],
+    "kubernetes": ["k8s"],
+    "javascript": ["JS"],
+    "node": ["NodeJS"],
+    "react": ["ReactJS"],
+    "pelicense": ["Professional Engineer", "PE"],
 }
 
 
@@ -81,12 +102,33 @@ def skill_key(name: str) -> str:
     return ALIASES.get(key, key)
 
 
+def is_specific(name: str, role: str) -> bool:
+    """False for broad words, lists such as "A/B drawings", and repeats of the job title."""
+    words = re.findall(r"[a-z0-9+#]+", name.lower())
+    return (
+        bool(words)
+        and skill_key(name) not in TOO_GENERAL
+        and len(words) <= 3
+        and not ("/" in name and " " in name)
+        and not set(words) <= set(re.findall(r"[a-z0-9+#]+", role.lower()))
+    )
+
+
+def display_name(raw: str) -> str:
+    return DISPLAY.get(skill_key(raw), raw.strip())
+
+
+def search_names(skill: str) -> list[str]:
+    """Every spelling worth searching for."""
+    return [skill, *OTHER_NAMES.get(skill_key(skill), [])]
+
+
 def appears_in(skill: str, text: str) -> bool:
     """True when the skill is really written in the text. Catches skills the LLM made up."""
     parts = re.findall(r"[a-z0-9+#]+", skill.lower())
     if not parts:
         return False
-    pattern = r"[\s\-_./&]*".join(map(re.escape, parts))
+    pattern = r"[\s\-_./&()]*".join(map(re.escape, parts))
     return re.search(rf"(?<![a-z0-9]){pattern}(?:js|s)?(?![a-z0-9+#])", text.lower()) is not None
 
 

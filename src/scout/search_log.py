@@ -11,11 +11,20 @@ class SearchResult(BaseModel):
     """The full result of one tool call. Nodes read this, the model only sees a summary."""
 
     title: str
-    query: str
+    location: str
+    country: str
+    max_days_old: int
+    remote_only: bool = False
     total_matches: int = 0
     postings: list[Posting] = []
     error: str | None = None
     repeated: bool = False  # the model asked for a search it had already made
+
+    @property
+    def query(self) -> str:
+        place = self.location or "whole country"
+        remote = ", remote" if self.remote_only else ""
+        return f"{self.title}{remote}, {place} ({self.country}), last {self.max_days_old} days"
 
 
 def search_results(messages: list[AnyMessage]) -> list[SearchResult]:

@@ -24,6 +24,7 @@ def search_jobs(
     country: str,
     max_days_old: int,
     max_results: int,
+    remote_only: bool,
     runtime: ToolRuntime[ScoutContext],
 ) -> tuple[str, SearchResult]:
     """Search live job postings on Adzuna.
@@ -34,17 +35,26 @@ def search_jobs(
         country: Two letter country code in lower case, for example "in", "us" or "gb".
         max_days_old: Only return postings from the last N days.
         max_results: How many postings to fetch for this title, from 50 to 250.
+        remote_only: True to keep only ads that mention remote work.
     """
-    query = f"{title}, {location or 'whole country'} ({country}), last {max_days_old} days"
-    result = SearchResult(title=title, query=query)
-    if any(r.query.lower() == query.lower() for r in search_results(runtime.state["messages"])):
+    result = SearchResult(
+        title=title,
+        location=location,
+        country=country,
+        max_days_old=max_days_old,
+        remote_only=remote_only,
+    )
+    earlier = search_results(runtime.state["messages"])
+    if any(r.query.lower() == result.query.lower() for r in earlier):
         result.repeated = True
         return _summary(result, runtime.state), result
 
     pages = ceil(max(PAGE_SIZE, min(max_results, MAX_RESULTS)) / PAGE_SIZE)
     for page in range(1, pages + 1):
         try:
-            found = runtime.context.jobs.search(title, location, country, max_days_old, page)
+            found = runtime.context.jobs.search(
+                title, location, country, max_days_old, page, remote_only=remote_only
+            )
         except JobsApiError as error:
             # Keep the pages we already have instead of losing the whole call
             result.error = str(error)
