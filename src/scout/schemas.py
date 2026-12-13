@@ -231,7 +231,8 @@ class SourcePosting(BaseModel):
 
 
 class MarketBrief(BaseModel):
-    request: HiringRequest
+    original_request: str  # what the user typed
+    request: HiringRequest  # how the agent understood it after any questions
     summary: str
     insights: list[Insight]
     recommendations: Recommendations

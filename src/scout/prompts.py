@@ -92,4 +92,5 @@ Rules for numbers and style
 - Copy numbers exactly as they are written in the facts. Never add, round, convert or estimate.
 - Always use digits. Write "12 of 40 ads (30%)", never "twelve ads" or "nearly a third".
 - Do not write a number that is not in the facts. Do not bring in outside knowledge.
+- The middle 50% is not "most ads". Employers compete for candidates, not for ads.
 - Write short plain sentences in British spelling. Never use a semicolon or a long dash."""

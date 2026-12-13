@@ -59,7 +59,7 @@ def outlook(
     """Apply the fixed rules. Job ads say nothing about supply, so this is a demand side view."""
     signals = []
     if employers >= MANY_EMPLOYERS or live_ads >= MANY_LIVE_ADS:
-        signals.append(f"{employers} employers compete for this role with {live_ads} live ads")
+        signals.append(f"{employers} employers are hiring for this role, with {live_ads} live ads")
     if old_share >= OLD_AD_SHARE:
         signals.append(f"{old_share:.0%} of ads have been open for more than {OLD_AD_DAYS} days")
     if widened:

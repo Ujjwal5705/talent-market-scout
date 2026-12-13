@@ -159,6 +159,7 @@ def _assemble(
     analysed = state.get("analysed") or []
     used = list(insights.values())[:MAX_INSIGHTS]
     return MarketBrief(
+        original_request=state["raw_request"],
         request=request,
         summary=checked(draft and draft.summary, headline, source),
         insights=used,

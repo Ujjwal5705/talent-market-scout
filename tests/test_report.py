@@ -18,6 +18,7 @@ def test_brief_covers_every_section():
     brief = brief_from(FakeLLM())
     assert {i.dimension for i in brief.insights} == {"demand", "compensation", "skills"}
     assert all(i.confidence and i.confidence_reason for i in brief.insights)
+    assert brief.original_request == "anything"
     assert brief.run_notes.postings_analysed == 120
     assert brief.recommendations.lead_skills == ["SQL"]  # the made up skill is gone
 

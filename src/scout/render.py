@@ -14,6 +14,7 @@ def to_markdown(brief: MarketBrief) -> str:
     lines = [
         f"# Talent market brief: {request.role}, {place}",
         "",
+        f'Request: "{brief.original_request}". '
         f"Created on {brief.generated_at:%d %B %Y} from {notes.postings_relevant} live job ads.",
         "",
         "## Summary",
