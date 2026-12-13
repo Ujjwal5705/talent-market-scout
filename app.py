@@ -15,7 +15,6 @@ from scout.llm import LLMError
 from scout.render import to_markdown
 from scout.runner import advance
 
-OTHER = "Something else"
 EXAMPLES = ("Data Analyst, Bangalore", "Engineer, Texas", "Registered Nurse, Leeds")
 
 
@@ -112,13 +111,13 @@ def question_form(pause: dict) -> None:
     with st.form("questions"):
         answers = []
         for number, question in enumerate(pause["questions"]):
+            # Nothing is selected at first, so a quick click cannot pick an answer by accident
             choice = st.radio(
-                question["question"], [*question["options"], OTHER], key=f"choice-{number}"
+                question["question"], question["options"], index=None, key=f"choice-{number}"
             )
-            own = st.text_input(
-                "Your own words", key=f"own-{number}", placeholder=f"Only used with '{OTHER}'"
-            )
-            answers.append(own if choice == OTHER else choice)
+            own = st.text_input("Or in your own words", key=f"own-{number}")
+            answers.append(own.strip() or choice or "")
+        st.caption("Leave a question empty and I will pick the most common option and say so.")
         if st.form_submit_button("Continue", type="primary"):
             resume(answers)
             st.rerun()

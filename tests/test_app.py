@@ -53,7 +53,6 @@ def test_questions_are_shown_and_answers_reach_the_agent(open_app):
     submit(app, "Write the brief")
     assert [r.label for r in app.radio] == ["Which kind?", "Where?"]
     app.radio[0].set_value("Civil")
-    app.radio[1].set_value("Something else")
     app.text_input(key="own-1").input("Dallas")
     submit(app, "Continue")
     merge_prompt = next(user for schema, user in llm.calls if schema is AnswerMerge)
@@ -79,12 +78,13 @@ def test_run_continues_after_the_model_was_unavailable(open_app):
     app = open_app(llm)
     app.text_input[0].input("Engineer, Texas")
     submit(app, "Write the brief")
+    app.radio[0].set_value("Civil")
     submit(app, "Continue")
     assert "allowance used up" in app.error[0].value
     llm.replies[AnswerMerge] = working
     submit(app, "Continue from the last step")
     assert "Talent market brief" in page_text(app)
-    assert "Answer: Software" in page_text(app)  # the earlier answers were kept
+    assert "Answer: Civil" in page_text(app)  # the earlier answers were kept
 
 
 def test_passcode_blocks_the_form(open_app, monkeypatch):
