@@ -1,8 +1,8 @@
-"""Reads keys from the environment and builds the API clients."""
+"""Reads keys from .env or the environment and builds the API clients."""
 
 import os
 
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 
 from scout.adzuna import AdzunaClient
 from scout.context import ScoutContext
@@ -10,7 +10,15 @@ from scout.llm import ScoutLLM
 
 KEYS = ("GROQ_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY")
 
-load_dotenv()
+
+def read_env_file(path: str | None = None) -> None:
+    """A key filled in .env wins over one the shell already has. Blank lines are ignored."""
+    for name, value in dotenv_values(path).items():
+        if value:
+            os.environ[name] = value
+
+
+read_env_file()
 
 
 class MissingKeys(Exception):
