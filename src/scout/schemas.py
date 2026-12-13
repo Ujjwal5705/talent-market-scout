@@ -94,7 +94,6 @@ class BriefDraft(LLMModel):
 
     summary: str = Field(description="Two to three sentences on this market")
     insights: list[DraftInsight]
-    job_title: str = Field(description="Suggested title for the job ad")
     lead_skills: list[str] = Field(description="Three to six skills taken from the skills facts")
     outlook_reason: str = Field(description="One line that explains the given hiring outlook")
 

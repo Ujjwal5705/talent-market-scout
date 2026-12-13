@@ -74,12 +74,12 @@ DISPLAY = {
 
 # Words that appear in nearly every ad and tell a client nothing
 TOO_GENERAL = {
-    "ai", "artificialintelligence", "analysis", "analytics", "dataanalysis", "dataanalytics",
-    "automation", "businessintelligence", "cloud", "coding", "communication", "compliance",
-    "customerservice", "dashboards", "data", "design", "development", "documentation",
-    "engineering", "leadership", "maintenance", "management", "manufacturing", "operations",
-    "planning", "programming", "quality", "reporting", "research", "safety", "software",
-    "support", "teamwork", "testing", "training", "troubleshooting",
+    "ai", "analysis", "analytics", "artificialintelligence", "automation", "bi",
+    "businessintelligence", "cloud", "coding", "communication", "compliance", "customerservice",
+    "dashboards", "data", "dataanalysis", "dataanalytics", "design", "development",
+    "documentation", "engineering", "governance", "leadership", "maintenance", "management",
+    "manufacturing", "operations", "planning", "programming", "quality", "reporting", "research",
+    "safety", "software", "support", "teamwork", "testing", "training", "troubleshooting",
 }  # fmt: skip
 
 # Other common names, for searches where one spelling would miss many ads

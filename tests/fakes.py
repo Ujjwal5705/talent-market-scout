@@ -75,7 +75,6 @@ def write(user):
     return BriefDraft(
         summary=facts[0][1],
         insights=[DraftInsight(fact_id=id, finding=text) for id, text in facts],
-        job_title="Data Analyst",
         lead_skills=["sql", "Made Up Skill"],
         outlook_reason="Employers compete for this role.",
     )
@@ -84,7 +83,8 @@ def write(user):
 class FakeLLM:
     """Answers by schema. Searches one new title per call, like a sensible model would."""
 
-    def __init__(self, questions=(), replies=None, plan=PLAN):
+    def __init__(self, questions=(), replies=None, plan=PLAN, max_results=250):
+        self.max_results = max_results
         self.replies = {
             RequestCheck: RequestCheck(
                 request=REQUEST, is_clear=not questions, questions=list(questions)
@@ -121,7 +121,7 @@ class FakeLLM:
             "location": "" if place == "whole country" else place,
             "country": "in",
             "max_days_old": days,
-            "max_results": 250,
+            "max_results": self.max_results,
             "remote_only": "Remote only: yes" in plan,
         }
         call = {"name": "search_jobs", "args": args, "id": f"call-{self.tool_rounds}"}

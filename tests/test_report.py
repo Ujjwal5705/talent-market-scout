@@ -117,6 +117,16 @@ def test_bigger_job_added_when_widening_does_not_take_over_the_numbers():
     assert "10 of 20 live ads" in skills[0].finding
 
 
+def test_recommended_title_is_the_one_most_ads_use():
+    def find(title, place):
+        return make_postings(5 if title == "Business Analyst" else 28, title)
+
+    brief = brief_from(FakeLLM(), FakeJobs(find))
+    assert brief.recommendations.job_title == "Data Analyst"
+    brief = brief_from(FakeLLM(), FakeJobs(lambda *_: []))
+    assert brief.recommendations.job_title == "Data Analyst"
+
+
 def test_skills_come_from_extracts_when_only_related_jobs_exist():
     def find(title, place):
         return make_postings(60, title) if title == "Business Analyst" else []

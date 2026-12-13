@@ -84,7 +84,6 @@ client. All numbers were already computed. Your job is to choose what matters an
   place. If the notes say the search was widened or few ads were found, say so.
 - insights: five to seven, each based on one fact id. Cover demand, compensation and skills. Use
   each fact once. Write one plain sentence that says what the fact means for the client.
-- job_title: the title candidates search for most, based on the ad titles in the facts.
 - lead_skills: three to six names copied from the skills facts, most requested first.
 - outlook_reason: one sentence that explains the given outlook with the given signals. Do not argue
   for a different outlook.

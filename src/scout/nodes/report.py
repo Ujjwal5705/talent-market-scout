@@ -10,6 +10,7 @@ from scout.adzuna import COUNTRY_CURRENCY
 from scout.context import ScoutContext
 from scout.fx import get_rate
 from scout.llm import LLMError
+from scout.matching import title_matches
 from scout.prompts import WRITE_BRIEF
 from scout.schemas import (
     BriefDraft,
@@ -165,7 +166,7 @@ def _assemble(
         summary=checked(draft and draft.summary, headline, source),
         insights=used,
         recommendations=Recommendations(
-            job_title=tidy(draft.job_title) if draft else plan.titles[0],
+            job_title=_most_used_title(plan.titles, relevant_only(state)),
             salary_band=stats.salary_band,
             salary_note=stats.salary_note,
             lead_skills=lead,
@@ -220,6 +221,11 @@ def _sources(state: ScoutState, insights: list[Insight]) -> list[SourcePosting]:
         for id, p in found.items()
         if id in wanted
     ]
+
+
+def _most_used_title(titles: list[str], postings: list[Posting]) -> str:
+    """The planned title that most ads use. On a tie the first one, as it is closest to the role."""
+    return max(titles, key=lambda title: sum(title_matches(p.title, [title]) for p in postings))
 
 
 def _live_ads(count: int) -> str:
