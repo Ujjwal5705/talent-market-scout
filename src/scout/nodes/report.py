@@ -1,5 +1,6 @@
 """Nodes that compute the numbers and write the brief."""
 
+import logging
 import re
 from datetime import UTC, datetime
 
@@ -27,6 +28,8 @@ from scout.skills import skill_key
 from scout.state import ScoutState
 from scout.stats import TOP_SKILLS, build_stats, pay_notes
 from scout.text import tidy, unsupported_numbers
+
+log = logging.getLogger(__name__)
 
 MAX_INSIGHTS = 7
 MIN_LEAD_SHARE = 0.1  # a skill in fewer than 1 in 10 ads should not lead a job description
@@ -97,6 +100,7 @@ def write_brief(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:
             problems = _find_problems(draft, stats, user)
             if not problems:
                 break
+            log.info("The draft was sent back: %s", " ".join(problems))
     except LLMError as error:
         if draft is None:
             warnings.append(f"The wording is automatic because the model was unavailable. {error}")

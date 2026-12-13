@@ -56,7 +56,9 @@ SEARCH_AGENT = """You gather job postings with the search_jobs tool.
 
 Follow the search plan. Make one call per title and start with the first title. Set max_results
 to what is still missing from the target. Each reply tells you how many relevant postings you
-have and which titles are left. If a search fails or finds little, go on to the next title."""
+have and which titles are left. If a search fails or finds little, go on to the next title.
+
+Always answer with one search_jobs call and no other text."""
 
 EXTRACT = """You read job ads and pull out facts. Each ad has a number, a title and the first
 part of its text. The text is cut off, so many ads will show few skills or none. That is fine.

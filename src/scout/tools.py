@@ -23,9 +23,9 @@ def search_jobs(
     location: str,
     country: str,
     max_days_old: int,
-    max_results: int,
-    remote_only: bool,
     runtime: ToolRuntime[ScoutContext],
+    max_results: int = 100,
+    remote_only: bool = False,
 ) -> tuple[str, SearchResult]:
     """Search live job postings on Adzuna.
 
