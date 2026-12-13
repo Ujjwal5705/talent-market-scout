@@ -20,7 +20,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 
 2. Get a key from [Groq](https://console.groq.com/keys) and an app id and key from [Adzuna](https://developer.adzuna.com/signup).
 
-3. Copy the example file and paste your keys into it. Git ignores `.env`.
+3. Copy the example file and paste your keys into it. Git ignores `.env`, and keys in it win over keys already set in your shell.
 
    ```bash
    cp .env.example .env
@@ -45,7 +45,7 @@ In the browser:
 uv run streamlit run app.py
 ```
 
-A run takes about one to two minutes. Most of that is waiting for the token limits of the free Groq plan.
+A run takes between half a minute and two minutes. The slower ones are waiting for the token limits of the free Groq plan.
 
 Tests use stand ins for both APIs, so they need no keys:
 

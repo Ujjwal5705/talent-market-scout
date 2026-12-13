@@ -47,7 +47,7 @@ def work(run: dict) -> None:
     """Run the graph until it needs the user again, finishes or fails."""
     graph, clients = shared()
     context = replace(clients, user_id=run["user"], review_plan=run["review_plan"])
-    with st.status("Working on it. A full run takes one to two minutes.", expanded=True):
+    with st.status("Working on it. A full run takes up to two minutes.", expanded=True):
         for step in run["steps"]:
             st.write(step)
 
