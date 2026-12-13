@@ -105,6 +105,27 @@ def test_no_postings_still_gives_an_honest_brief():
     assert {i.confidence for i in brief.insights} == {"Low"}
 
 
+def test_bigger_job_added_when_widening_does_not_take_over_the_numbers():
+    """Found in a live run, where a Data Analyst brief quoted the skills of Data Engineer ads."""
+
+    def find(title, place):
+        return make_postings(150 if title == "Business Analyst" else 20, title)
+
+    brief = brief_from(FakeLLM(), FakeJobs(find))
+    assert brief.run_notes.times_broadened == 1
+    skills = [i for i in brief.insights if i.dimension == "skills"]
+    assert "10 of 20 live ads" in skills[0].finding
+
+
+def test_skills_come_from_extracts_when_only_related_jobs_exist():
+    def find(title, place):
+        return make_postings(60, title) if title == "Business Analyst" else []
+
+    brief = brief_from(FakeLLM(), FakeJobs(find))
+    skills = [i for i in brief.insights if i.dimension == "skills"]
+    assert "short extract" in skills[0].finding
+
+
 def test_skill_check_failure_falls_back_to_extracts():
     from scout.adzuna import JobsApiError
 

@@ -60,10 +60,13 @@ def broaden(state: ScoutState) -> dict:
     plan, retries = state["plan"], state.get("retries", 0) + 1
     found = len(state["postings"])
     if retries == 1:
-        titles = list(dict.fromkeys([*plan.titles, *plan.broader_titles]))
+        own = {title.lower() for title in plan.titles}
+        new = [title for title in plan.broader_titles if title.lower() not in own]
         days = min(max(plan.max_days_old * 2, 60), MAX_DAYS)
-        wider = plan.model_copy(update={"titles": titles, "max_days_old": days})
-        change = f"added the titles {', '.join(plan.broader_titles) or 'none'} and used {days} days"
+        wider = plan.model_copy(
+            update={"titles": [*plan.titles, *new], "broader_titles": new, "max_days_old": days}
+        )
+        change = f"added the titles {', '.join(new) or 'none'} and used {days} days"
     elif not plan.location:
         # The whole country is already covered, so only the date range can grow
         days = MAX_DAYS

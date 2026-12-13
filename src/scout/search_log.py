@@ -54,3 +54,18 @@ def titles_left(results: list[SearchResult], plan: SearchPlan) -> list[str]:
     """Titles in the plan that the given searches have not covered yet."""
     done = {r.title.lower() for r in results if not r.repeated}
     return [title for title in plan.titles if title.lower() not in done]
+
+
+def main_search(messages: list[AnyMessage], plan: SearchPlan, widened: bool) -> SearchResult | None:
+    """The search that speaks for the role, used for the skill counts and the number of live ads.
+
+    It is the largest search in the latest round. Titles that were added when widening are other
+    jobs, and often bigger ones, so they do not count here.
+    """
+    other_jobs = {title.lower() for title in plan.broader_titles} if widened else set()
+    results = [
+        r
+        for r in search_results(current_round(messages))
+        if r.total_matches and r.title.lower() not in other_jobs
+    ]
+    return max(results, key=lambda r: r.total_matches, default=None)

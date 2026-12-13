@@ -23,7 +23,7 @@ from scout.schemas import (
     RunNotes,
     SourcePosting,
 )
-from scout.search_log import current_round, search_results
+from scout.search_log import main_search, search_results
 from scout.skills import skill_key
 from scout.state import ScoutState
 from scout.stats import TOP_SKILLS, build_stats, pay_notes
@@ -62,14 +62,15 @@ def compute_stats(state: ScoutState) -> dict:
         else:
             currency = local
             note = f"No exchange rate was available for {wanted}, so pay is shown in {local}."
-    live = [r.total_matches for r in search_results(current_round(state["messages"]))]
+    widened = state.get("retries", 0) > 0
+    main = main_search(state["messages"], plan, widened)
     stats = build_stats(
         postings=postings,
         analysed=analysed,
         skills=state.get("skill_counts") or [],
         plan=plan,
-        live_ads=max(live, default=0),
-        widened=state.get("retries", 0) > 0,
+        live_ads=main.total_matches if main else 0,
+        widened=widened,
         currency=currency,
         rate=rate,
         now=datetime.now(UTC),

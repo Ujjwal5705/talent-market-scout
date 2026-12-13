@@ -56,7 +56,8 @@ def to_markdown(brief: MarketBrief) -> str:
         "",
         f"- {notes.postings_fetched} different ads fetched, {notes.postings_analysed} analysed "
         f"after removing duplicates and other roles, {notes.postings_relevant} used",
-        f"- Search widened {notes.times_broadened} times",
+        "- Search widened "
+        + ("once" if notes.times_broadened == 1 else f"{notes.times_broadened} times"),
     ]
     for heading, items in (
         ("Assumptions", notes.assumptions),

@@ -7,7 +7,7 @@ from langgraph.runtime import Runtime
 from scout.adzuna import PAGE_SIZE, JobsApiError
 from scout.context import ScoutContext
 from scout.schemas import Posting, SkillCount
-from scout.search_log import SearchResult, current_round, search_results
+from scout.search_log import SearchResult, main_search
 from scout.skills import count_skills, display_name, is_specific, search_names, skill_key
 from scout.state import ScoutState
 
@@ -24,12 +24,10 @@ def check_skills(state: ScoutState, runtime: Runtime[ScoutContext]) -> dict:
     """
     analysed = [a for a in state.get("analysed") or [] if a.relevant]
     seen = count_skills(analysed)
-    searches = [r for r in search_results(current_round(state["messages"])) if r.total_matches]
-    if not searches:
-        return {"skill_counts": []}
-    main = max(searches, key=lambda r: r.total_matches)
-
-    candidates = _candidates(seen, state["plan"].skills_to_check, state["request"].role)
+    main = main_search(state["messages"], state["plan"], state.get("retries", 0) > 0)
+    candidates = []
+    if main:
+        candidates = _candidates(seen, state["plan"].skills_to_check, state["request"].role)
     counts, postings, errors = [], [], set()
     with ThreadPoolExecutor(max_workers=PARALLEL_SEARCHES) as pool:
         results = list(pool.map(lambda s: _count(s, main, runtime.context.jobs), candidates))

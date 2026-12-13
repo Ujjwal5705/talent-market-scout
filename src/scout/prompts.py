@@ -44,7 +44,8 @@ PLAN_SEARCH = """You plan a search on a job board for a hiring request.
 - max_days_old: 30 for common roles, 60 for rare ones.
 - target_postings: {target} unless the role is rare.
 - broader_titles: two or three related titles to use only if the first search finds too little.
-  They must be jobs the same candidates would apply for. Never use one general word such as
+  They must be jobs the same candidates would apply for. For a data analyst that is a business
+  intelligence analyst, but not a data engineer. Never use one general word such as
   "Engineer" or "Manager", because that would pull in other professions.
 - broader_location: the state, province or county that contains the location. Leave it empty when
   the location is already that large. Do not invent names for groups of states.
