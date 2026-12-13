@@ -1,0 +1,2132 @@
+{
+  "original_request": "Engineer, Texas",
+  "request": {
+    "role": "Mechanical Engineer",
+    "location": "Texas",
+    "country": "us",
+    "seniority": null,
+    "work_mode": "any",
+    "currency": null
+  },
+  "summary": "Demand for Mechanical Engineers in Texas is strong, with 89 relevant ads sampled from at least 439 live listings and 51 employers actively hiring. The median pay disclosed is USD 127,500 a year, though only 29% of ads state salary. SolidWorks is the most frequently mentioned skill, appearing in 21% of live ads.",
+  "insights": [
+    {
+      "dimension": "demand",
+      "finding": "There are 89 relevant ads representing a sample of at least 439 live ads, indicating solid demand.",
+      "confidence": "High",
+      "confidence_reason": "based on 89 ads",
+      "postings_count": 89,
+      "posting_ids": [
+        "5982994436",
+        "5977272866",
+        "6002440249",
+        "6002445185",
+        "5985605794",
+        "5996806547",
+        "5966450788",
+        "6002437466",
+        "6002429725",
+        "6002432951",
+        "5970055220",
+        "6002260179",
+        "5999249122",
+        "5990017809",
+        "5990800096",
+        "6000994863",
+        "5989973523",
+        "5989975658",
+        "6001841053",
+        "5985605894",
+        "5999860337",
+        "6002445497",
+        "5996651275",
+        "5989978929",
+        "5994430615",
+        "5968854265",
+        "6000994632",
+        "5998545195",
+        "5990054275",
+        "5989973105",
+        "5996370093",
+        "6000392115",
+        "5989975711",
+        "5989973200",
+        "6000390938",
+        "5981477675",
+        "5998554022",
+        "5989973225",
+        "5999247832",
+        "5989981158",
+        "5975598972",
+        "5975598982",
+        "5991059957",
+        "5989373418",
+        "5984069874",
+        "5987316729",
+        "6000452359",
+        "6000257725",
+        "5984736557",
+        "6000451965",
+        "5996711007",
+        "5991327569",
+        "5985914838",
+        "6002045913",
+        "5971314017",
+        "5998477879",
+        "6000249488",
+        "5994795262",
+        "5986191637",
+        "5986471428",
+        "5990606179",
+        "5965894919",
+        "5995244933",
+        "5986471446",
+        "5983611689",
+        "5996711035",
+        "5970688425",
+        "5989557591",
+        "5976265264",
+        "6001422628",
+        "5977327155",
+        "5979068637",
+        "5964302860",
+        "5972089715",
+        "5969778240",
+        "5998112093",
+        "5970029311",
+        "5971370315",
+        "6001419842",
+        "5974990780",
+        "5992798502",
+        "5992798506",
+        "5991038761",
+        "5974774231",
+        "5974770380",
+        "5974985293",
+        "5986256131",
+        "5964759945",
+        "5979219100"
+      ]
+    },
+    {
+      "dimension": "demand",
+      "finding": "40% of the ads (36 of 89) were posted in the last week, showing recent hiring activity.",
+      "confidence": "High",
+      "confidence_reason": "based on 89 ads",
+      "postings_count": 89,
+      "posting_ids": [
+        "6002440249",
+        "6002445185",
+        "5996806547",
+        "6002437466",
+        "6002429725",
+        "6002432951",
+        "6002260179",
+        "5999249122",
+        "6000994863",
+        "6001841053",
+        "5999860337",
+        "6002445497",
+        "5996651275",
+        "5994430615",
+        "6000994632",
+        "5998545195",
+        "5996370093",
+        "6000392115",
+        "6000390938",
+        "5998554022",
+        "5999247832",
+        "6000452359",
+        "6000257725",
+        "6000451965",
+        "5996711007",
+        "6002045913",
+        "5998477879",
+        "6000249488",
+        "5994795262",
+        "5995244933",
+        "5996711035",
+        "6001422628",
+        "5998112093",
+        "6001419842",
+        "5992798502",
+        "5992798506"
+      ]
+    },
+    {
+      "dimension": "demand",
+      "finding": "51 different employers are hiring, with SpaceX posting the most ads (11).",
+      "confidence": "High",
+      "confidence_reason": "based on 89 ads",
+      "postings_count": 89,
+      "posting_ids": [
+        "5982994436",
+        "5977272866",
+        "6002440249",
+        "6002445185",
+        "5985605794",
+        "5996806547",
+        "5966450788",
+        "6002437466",
+        "6002429725",
+        "6002432951",
+        "5970055220",
+        "6002260179",
+        "5999249122",
+        "5990017809",
+        "5990800096",
+        "6000994863",
+        "5989973523",
+        "5989975658",
+        "6001841053",
+        "5985605894",
+        "5999860337",
+        "6002445497",
+        "5996651275",
+        "5989978929",
+        "5994430615",
+        "5968854265",
+        "6000994632",
+        "5998545195",
+        "5990054275",
+        "5989973105",
+        "5996370093",
+        "6000392115",
+        "5989975711",
+        "5989973200",
+        "6000390938",
+        "5981477675",
+        "5998554022",
+        "5989973225",
+        "5999247832",
+        "5989981158",
+        "5975598972",
+        "5975598982",
+        "5991059957",
+        "5989373418",
+        "5984069874",
+        "5987316729",
+        "6000452359",
+        "6000257725",
+        "5984736557",
+        "6000451965",
+        "5996711007",
+        "5991327569",
+        "5985914838",
+        "6002045913",
+        "5971314017",
+        "5998477879",
+        "6000249488",
+        "5994795262",
+        "5986191637",
+        "5986471428",
+        "5990606179",
+        "5965894919",
+        "5995244933",
+        "5986471446",
+        "5983611689",
+        "5996711035",
+        "5970688425",
+        "5989557591",
+        "5976265264",
+        "6001422628",
+        "5977327155",
+        "5979068637",
+        "5964302860",
+        "5972089715",
+        "5969778240",
+        "5998112093",
+        "5970029311",
+        "5971370315",
+        "6001419842",
+        "5974990780",
+        "5992798502",
+        "5992798506",
+        "5991038761",
+        "5974774231",
+        "5974770380",
+        "5974985293",
+        "5986256131",
+        "5964759945",
+        "5979219100"
+      ]
+    },
+    {
+      "dimension": "compensation",
+      "finding": "Only 29% of ads (26 of 89) disclose pay, so salary information is limited.",
+      "confidence": "High",
+      "confidence_reason": "based on 89 ads",
+      "postings_count": 89,
+      "posting_ids": [
+        "5970055220",
+        "6002260179",
+        "5999249122",
+        "5990800096",
+        "6000994863",
+        "5996651275",
+        "5994430615",
+        "5968854265",
+        "6000994632",
+        "5981477675",
+        "5999247832",
+        "5984736557",
+        "5996711007",
+        "5985914838",
+        "6002045913",
+        "5971314017",
+        "5986191637",
+        "5965894919",
+        "5995244933",
+        "5983611689",
+        "5996711035",
+        "5970688425",
+        "5971370315",
+        "5974990780",
+        "5992798502",
+        "5992798506"
+      ]
+    },
+    {
+      "dimension": "compensation",
+      "finding": "The median stated salary is USD 127,500, with the middle 50% ranging from USD 110,400 to USD 151,900.",
+      "confidence": "Medium",
+      "confidence_reason": "based on 26 ads",
+      "postings_count": 26,
+      "posting_ids": [
+        "5970055220",
+        "6002260179",
+        "5999249122",
+        "5990800096",
+        "6000994863",
+        "5996651275",
+        "5994430615",
+        "5968854265",
+        "6000994632",
+        "5981477675",
+        "5999247832",
+        "5984736557",
+        "5996711007",
+        "5985914838",
+        "6002045913",
+        "5971314017",
+        "5986191637",
+        "5965894919",
+        "5995244933",
+        "5983611689",
+        "5996711035",
+        "5970688425",
+        "5971370315",
+        "5974990780",
+        "5992798502",
+        "5992798506"
+      ]
+    },
+    {
+      "dimension": "skills",
+      "finding": "SolidWorks appears in 21% of live ads, making it the most frequently mentioned skill.",
+      "confidence": "High",
+      "confidence_reason": "based on 439 ads",
+      "postings_count": 439,
+      "posting_ids": [
+        "5982994436",
+        "5985605794",
+        "5985605894",
+        "5977272866",
+        "5989981158",
+        "5972706119",
+        "5992638221",
+        "5992638231",
+        "6001438258",
+        "5973882556",
+        "5975005211",
+        "5999041887",
+        "5972009233",
+        "5980301101",
+        "5984510751",
+        "5985914838",
+        "5981494842",
+        "5986265515",
+        "5981491760",
+        "5970134859",
+        "5971474903",
+        "5993811987",
+        "5995023897",
+        "5981657698",
+        "5982495473",
+        "5992644676",
+        "5986471786",
+        "5979757273",
+        "5964989330",
+        "6000996592",
+        "5966613851",
+        "5990800994",
+        "5992149053",
+        "5986304426",
+        "5995393791",
+        "5990060542",
+        "5992271126",
+        "5999150485",
+        "5994423942",
+        "5995244933",
+        "6002045913",
+        "5990060541",
+        "6001419842",
+        "5966802237",
+        "5970491105",
+        "6002076846",
+        "5972314184",
+        "5986333333",
+        "5978427826",
+        "6002273673"
+      ]
+    },
+    {
+      "dimension": "skills",
+      "finding": "PE License is also mentioned in 21% of live ads, signalling strong demand for certified engineers.",
+      "confidence": "High",
+      "confidence_reason": "based on 439 ads",
+      "postings_count": 439,
+      "posting_ids": [
+        "6000994863",
+        "5970055220",
+        "6002260179",
+        "6002259780",
+        "5990800096",
+        "5994430615",
+        "5999860337",
+        "5981477675",
+        "5968854265",
+        "6000994632",
+        "5998729727",
+        "6000054528",
+        "5999150485",
+        "5964184820",
+        "5988278601",
+        "5981663980",
+        "5972869193",
+        "5994426954",
+        "5989459064",
+        "5974322712",
+        "5974322698",
+        "5974322719",
+        "5974322702",
+        "5981944051",
+        "5994797018",
+        "6002441424",
+        "5974974387",
+        "5966802237",
+        "5997863363",
+        "5967973163",
+        "5986333333",
+        "5974774231",
+        "5971856708",
+        "6001444927",
+        "5993513909",
+        "5997286544",
+        "5979561034",
+        "5978636531",
+        "5999923975",
+        "5979125380",
+        "5988273398",
+        "5979111877",
+        "5966450788",
+        "5999249122",
+        "5998545195",
+        "5998554022",
+        "5974873459",
+        "5989227113",
+        "5974883896",
+        "5976711471",
+        "5965555201",
+        "5966095225",
+        "5988723395",
+        "5994794928",
+        "5989097332",
+        "5970129574",
+        "5969285741",
+        "5971474696",
+        "5979497520",
+        "5990846675",
+        "5970548123",
+        "5988277725",
+        "5988277440",
+        "5994794549",
+        "6000693458",
+        "6002417367",
+        "5981041736",
+        "5998078928",
+        "5990585943",
+        "5970135425",
+        "5971476406",
+        "5981241063",
+        "5971603779",
+        "5967585734",
+        "5995735405",
+        "5995735452",
+        "5986191637",
+        "5984069874",
+        "5984736557",
+        "5991059957",
+        "5999868651",
+        "5995641638",
+        "5989373418",
+        "5986265565",
+        "5984510751",
+        "5974143473",
+        "5994906222",
+        "5994906088",
+        "6002045913",
+        "5974057667",
+        "5981944042",
+        "5981944043",
+        "5990603648"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Mechanical Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "low": 110400.0,
+      "median": 127500.0,
+      "high": 151900.0,
+      "postings_count": 26
+    },
+    "salary_note": "Middle 50% of stated pay. Medium confidence, based on 26 ads.",
+    "lead_skills": [
+      "SolidWorks",
+      "PE License",
+      "AutoCAD",
+      "ANSYS",
+      "Creo",
+      "GD&T"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "With 51 employers competing for talent across 439 live ads, the market is competitive."
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "What type of engineer are you looking for?",
+        "answer": "Mechanical"
+      },
+      {
+        "question": "Do you want candidates from all of Texas or specific cities?",
+        "answer": "All of Texas"
+      }
+    ],
+    "postings_fetched": 113,
+    "postings_analysed": 90,
+    "postings_relevant": 89,
+    "searches": [
+      "Mechanical Engineer, Texas (us), last 30 days: 439 live ads",
+      "Mechanical Design Engineer, Texas (us), last 30 days: 74 live ads",
+      "Product Mechanical Engineer, Texas (us), last 30 days: 8 live ads",
+      "Mechanical Development Engineer, Texas (us), last 30 days: 7 live ads"
+    ],
+    "times_broadened": 0,
+    "assumptions": [
+      "For 64 ads the only salary is an estimate by Adzuna. The employer did not state it, so it was not used."
+    ],
+    "warnings": []
+  },
+  "generated_at": "2026-12-13T12:40:25.998694Z",
+  "data_source": "The Adzuna API, https://www.adzuna.com",
+  "sources": [
+    {
+      "id": "5982994436",
+      "title": "Mechanical Engineer",
+      "company": "OEM, Inc.",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-29T22:56:13Z",
+      "url": "https://www.adzuna.com/details/5982994436"
+    },
+    {
+      "id": "5977272866",
+      "title": "Mechanical Engineer",
+      "company": "Innovation First International",
+      "location": "Greenville, Hunt County",
+      "posted": "2026-11-24T10:13:13Z",
+      "url": "https://www.adzuna.com/details/5977272866"
+    },
+    {
+      "id": "6002440249",
+      "title": "Senior Mechanical Engineer - Structural Engineer",
+      "company": "Raytheon",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-13T06:32:24Z",
+      "url": "https://www.adzuna.com/details/6002440249"
+    },
+    {
+      "id": "6002445185",
+      "title": "Senior Mechanical Engineer - Structural Engineer",
+      "company": "Raytheon",
+      "location": "Houston, Harris County",
+      "posted": "2026-12-13T06:37:51Z",
+      "url": "https://www.adzuna.com/details/6002445185"
+    },
+    {
+      "id": "5985605794",
+      "title": "Senior Mechanical Engineer",
+      "company": "Atec, Inc.",
+      "location": "Stafford, Fort Bend County",
+      "posted": "2026-12-01T22:09:41Z",
+      "url": "https://www.adzuna.com/details/5985605794"
+    },
+    {
+      "id": "5996806547",
+      "title": "LEAD MECHANICAL ENGINEER",
+      "company": "Worldwide Oilfield Machine",
+      "location": "Houston, Harris County",
+      "posted": "2026-12-09T22:39:21Z",
+      "url": "https://www.adzuna.com/details/5996806547"
+    },
+    {
+      "id": "5966450788",
+      "title": "Senior Mechanical Engineer",
+      "company": "B & H ENGINEERS INCORPORATED",
+      "location": "Irving, Dallas",
+      "posted": "2026-11-14T22:21:25Z",
+      "url": "https://www.adzuna.com/details/5966450788"
+    },
+    {
+      "id": "6002437466",
+      "title": "Mechanical Engineer II, Harness & Interconnect",
+      "company": "Raytheon",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-13T06:26:51Z",
+      "url": "https://www.adzuna.com/details/6002437466"
+    },
+    {
+      "id": "6002429725",
+      "title": "Mechanical Engineer II - Thermal Engineer",
+      "company": "Raytheon",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-13T06:22:24Z",
+      "url": "https://www.adzuna.com/details/6002429725"
+    },
+    {
+      "id": "6002432951",
+      "title": "Senior Mechanical Engineer - Structural Engineer",
+      "company": "Raytheon",
+      "location": "El Paso, El Paso County",
+      "posted": "2026-12-13T06:25:16Z",
+      "url": "https://www.adzuna.com/details/6002432951"
+    },
+    {
+      "id": "5970055220",
+      "title": "Mechanical Engineer",
+      "company": "Jobot",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-18T03:44:26Z",
+      "url": "https://www.adzuna.com/details/5970055220"
+    },
+    {
+      "id": "6002260179",
+      "title": "Mechanical Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-13T03:40:57Z",
+      "url": "https://www.adzuna.com/details/6002260179"
+    },
+    {
+      "id": "5999249122",
+      "title": "Mechanical Engineer",
+      "company": "Jobot",
+      "location": "Irving, Dallas",
+      "posted": "2026-12-11T03:19:45Z",
+      "url": "https://www.adzuna.com/details/5999249122"
+    },
+    {
+      "id": "5990017809",
+      "title": "Mechanical Engineer",
+      "company": "METECS",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-04T17:22:47Z",
+      "url": "https://www.adzuna.com/details/5990017809"
+    },
+    {
+      "id": "5990800096",
+      "title": "MEP Mechanical Engineer",
+      "company": "Jobot",
+      "location": "Crestwood, Houston",
+      "posted": "2026-12-05T02:50:29Z",
+      "url": "https://www.adzuna.com/details/5990800096"
+    },
+    {
+      "id": "6000994863",
+      "title": "Lead Mechanical Engineer",
+      "company": "Jobot",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-12-12T05:27:46Z",
+      "url": "https://www.adzuna.com/details/6000994863"
+    },
+    {
+      "id": "5989973523",
+      "title": "Mechanical Engineer",
+      "company": "Collabera LLC",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-04T15:16:15Z",
+      "url": "https://www.adzuna.com/details/5989973523"
+    },
+    {
+      "id": "5989975658",
+      "title": "Mechanical Engineer, Mechanisms (Starmind)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-12-04T15:17:02Z",
+      "url": "https://www.adzuna.com/details/5989975658"
+    },
+    {
+      "id": "6001841053",
+      "title": "Mechanical Engineer (Supercomputer)",
+      "company": "SpaceX",
+      "location": "Texas, US",
+      "posted": "2026-12-12T19:51:52Z",
+      "url": "https://www.adzuna.com/details/6001841053"
+    },
+    {
+      "id": "5985605894",
+      "title": "Experienced Project & Mechanical Engineer to work in the field & shop",
+      "company": "Nucentra Solutions",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-01T22:09:45Z",
+      "url": "https://www.adzuna.com/details/5985605894"
+    },
+    {
+      "id": "5999860337",
+      "title": "Mechanical Engineer - Power Generation & Heat Recovery Systems",
+      "company": "GTN Technical Staffing",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-11T10:50:13Z",
+      "url": "https://www.adzuna.com/details/5999860337"
+    },
+    {
+      "id": "6002445497",
+      "title": "Sr Mechanical Engineer - Standard Missile - 3rd Shift",
+      "company": "Raytheon",
+      "location": "El Paso, El Paso County",
+      "posted": "2026-12-13T06:38:22Z",
+      "url": "https://www.adzuna.com/details/6002445497"
+    },
+    {
+      "id": "5996651275",
+      "title": "Mechanical Engineer, Engine and Equipment Controls",
+      "company": "JCSI",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-12-09T19:07:34Z",
+      "url": "https://www.adzuna.com/details/5996651275"
+    },
+    {
+      "id": "5989978929",
+      "title": "Mechanical Engineer, Battery (Starmind)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-12-04T15:18:26Z",
+      "url": "https://www.adzuna.com/details/5989978929"
+    },
+    {
+      "id": "5994430615",
+      "title": "Lead Mechanical Engineer - P.E.",
+      "company": "Jobot",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-12-08T05:30:40Z",
+      "url": "https://www.adzuna.com/details/5994430615"
+    },
+    {
+      "id": "5968854265",
+      "title": "Senior Mechanical Engineer PE - Hybrid",
+      "company": "Jobot",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-17T03:27:34Z",
+      "url": "https://www.adzuna.com/details/5968854265"
+    },
+    {
+      "id": "6000994632",
+      "title": "Mechanical Engineer (PE) - HVAC/Plumbing",
+      "company": "Jobot",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-12-12T05:27:44Z",
+      "url": "https://www.adzuna.com/details/6000994632"
+    },
+    {
+      "id": "5998545195",
+      "title": "Mechanical Engineer - Pipe Stress",
+      "company": "Apex Systems",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-10T17:39:02Z",
+      "url": "https://www.adzuna.com/details/5998545195"
+    },
+    {
+      "id": "5990054275",
+      "title": "Mechanical Healthcare Engineer",
+      "company": "SJS Executives LLC",
+      "location": "Fort Bliss, El Paso County",
+      "posted": "2026-12-04T18:20:58Z",
+      "url": "https://www.adzuna.com/details/5990054275"
+    },
+    {
+      "id": "5989973105",
+      "title": "Mechanical Engineer, Harnessing & Avionics (Starmind)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-12-04T15:16:04Z",
+      "url": "https://www.adzuna.com/details/5989973105"
+    },
+    {
+      "id": "5996370093",
+      "title": "Mechanical Engineer, Optomechanical & Networking (Starmind)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-12-09T13:32:35Z",
+      "url": "https://www.adzuna.com/details/5996370093"
+    },
+    {
+      "id": "6000392115",
+      "title": "Mechanical Engineer, Fluids Systems (Supercomputer)",
+      "company": "SpaceX",
+      "location": "Texas, US",
+      "posted": "2026-12-11T19:43:53Z",
+      "url": "https://www.adzuna.com/details/6000392115"
+    },
+    {
+      "id": "5989975711",
+      "title": "Mechanical Engineer, Compute & Packaging (Starmind)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-12-04T15:17:03Z",
+      "url": "https://www.adzuna.com/details/5989975711"
+    },
+    {
+      "id": "5989973200",
+      "title": "Specialist, Mechanical Engineer (Aircraft Design)",
+      "company": "Harris Corporation",
+      "location": "Greenville, Hunt County",
+      "posted": "2026-12-04T15:16:05Z",
+      "url": "https://www.adzuna.com/details/5989973200"
+    },
+    {
+      "id": "6000390938",
+      "title": "Sr. Associate, Mechanical Engineer (Design)",
+      "company": "Harris Corporation",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-11T19:42:19Z",
+      "url": "https://www.adzuna.com/details/6000390938"
+    },
+    {
+      "id": "5981477675",
+      "title": "Sr Mechanical Engineer / Project Manager (Hybrid)",
+      "company": "Jobot",
+      "location": "Irving, Dallas",
+      "posted": "2026-11-28T02:24:53Z",
+      "url": "https://www.adzuna.com/details/5981477675"
+    },
+    {
+      "id": "5998554022",
+      "title": "Mechanical Engineer III - Packaged Equipment",
+      "company": "Apex Systems",
+      "location": "Trammells, Harris County",
+      "posted": "2026-12-10T17:42:08Z",
+      "url": "https://www.adzuna.com/details/5998554022"
+    },
+    {
+      "id": "5989973225",
+      "title": "Sr. Associate, Mechanical Engineer (Aircraft Design)",
+      "company": "Harris Corporation",
+      "location": "Greenville, Hunt County",
+      "posted": "2026-12-04T15:16:06Z",
+      "url": "https://www.adzuna.com/details/5989973225"
+    },
+    {
+      "id": "5999247832",
+      "title": "Mechanical Design Engineer",
+      "company": "Jobot",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-11T03:19:31Z",
+      "url": "https://www.adzuna.com/details/5999247832"
+    },
+    {
+      "id": "5989981158",
+      "title": "Mechanical Design Engineer",
+      "company": "Teachercool",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-04T15:19:08Z",
+      "url": "https://www.adzuna.com/details/5989981158"
+    },
+    {
+      "id": "5975598972",
+      "title": "Mechanical Design Engineer, Gateways (Starlink)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-11-22T18:16:11Z",
+      "url": "https://www.adzuna.com/details/5975598972"
+    },
+    {
+      "id": "5975598982",
+      "title": "Mechanical Design Engineer, Consumer Hardware (Starlink)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-11-22T18:16:12Z",
+      "url": "https://www.adzuna.com/details/5975598982"
+    },
+    {
+      "id": "5991059957",
+      "title": "Lead Mechanical Design Sales Engineer",
+      "company": "On Time Hire",
+      "location": "Sugar Land, Fort Bend County",
+      "posted": "2026-12-05T07:38:00Z",
+      "url": "https://www.adzuna.com/details/5991059957"
+    },
+    {
+      "id": "5989373418",
+      "title": "Lead Mechanical Design Sales Engineer",
+      "company": "On Time Hire",
+      "location": "Alief, Houston",
+      "posted": "2026-12-04T04:45:33Z",
+      "url": "https://www.adzuna.com/details/5989373418"
+    },
+    {
+      "id": "5984069874",
+      "title": "Senior Mechanical Control Design Engineer",
+      "company": "Obrien Engineering Inc",
+      "location": "Addison, Dallas",
+      "posted": "2026-12-01T02:04:24Z",
+      "url": "https://www.adzuna.com/details/5984069874"
+    },
+    {
+      "id": "5987316729",
+      "title": "Mechanical Design Engineer",
+      "company": "Actalent",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-03T00:57:36Z",
+      "url": "https://www.adzuna.com/details/5987316729"
+    },
+    {
+      "id": "6000452359",
+      "title": "Mechanical Design Engineer",
+      "company": "Mclaurin Aerospace",
+      "location": "Nassau Bay, Harris County",
+      "posted": "2026-12-11T20:19:20Z",
+      "url": "https://www.adzuna.com/details/6000452359"
+    },
+    {
+      "id": "6000257725",
+      "title": "Mechanical Design Engineer",
+      "company": "Actalent",
+      "location": "Galena Park, Harris County",
+      "posted": "2026-12-11T17:22:58Z",
+      "url": "https://www.adzuna.com/details/6000257725"
+    },
+    {
+      "id": "5984736557",
+      "title": "Senior Mechanical Controls Design Engineer",
+      "company": "OBrien Industries Inc",
+      "location": "Addison, Dallas",
+      "posted": "2026-12-01T08:31:26Z",
+      "url": "https://www.adzuna.com/details/5984736557"
+    },
+    {
+      "id": "6000451965",
+      "title": "Mechatronics Mechanical Design Engineer",
+      "company": "Mclaurin Aerospace",
+      "location": "Nassau Bay, Harris County",
+      "posted": "2026-12-11T20:19:16Z",
+      "url": "https://www.adzuna.com/details/6000451965"
+    },
+    {
+      "id": "5996711007",
+      "title": "Principal Mechanical Design Engineer",
+      "company": "OmniOn Power Inc.",
+      "location": "Parker, Collin County",
+      "posted": "2026-12-09T19:57:19Z",
+      "url": "https://www.adzuna.com/details/5996711007"
+    },
+    {
+      "id": "5991327569",
+      "title": "Mechanical Design Engineer",
+      "company": "Insight Global",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-12-05T11:47:35Z",
+      "url": "https://www.adzuna.com/details/5991327569"
+    },
+    {
+      "id": "5985914838",
+      "title": "Mechanical Design Engineer",
+      "company": "Technipower",
+      "location": "Hillwood, Houston",
+      "posted": "2026-12-02T03:25:45Z",
+      "url": "https://www.adzuna.com/details/5985914838"
+    },
+    {
+      "id": "6002045913",
+      "title": "Mechanical Design Engineer",
+      "company": "Drevol",
+      "location": "Eden, Concho County",
+      "posted": "2026-12-12T23:01:18Z",
+      "url": "https://www.adzuna.com/details/6002045913"
+    },
+    {
+      "id": "5971314017",
+      "title": "Senior Mechanical Design Engineer, Mechanisms",
+      "company": "9 Mothers",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-19T03:01:34Z",
+      "url": "https://www.adzuna.com/details/5971314017"
+    },
+    {
+      "id": "5998477879",
+      "title": "Systems and Mechanical Design Engineer II",
+      "company": "Acutronic",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-10T17:12:24Z",
+      "url": "https://www.adzuna.com/details/5998477879"
+    },
+    {
+      "id": "6000249488",
+      "title": "Systems and Mechanical Design Engineer III",
+      "company": "Acutronic",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-11T17:09:46Z",
+      "url": "https://www.adzuna.com/details/6000249488"
+    },
+    {
+      "id": "5994795262",
+      "title": "Mechanical Design Engineer Asc",
+      "company": "Lockheed Martin",
+      "location": "Cedar Hill, Dallas",
+      "posted": "2026-12-08T11:47:20Z",
+      "url": "https://www.adzuna.com/details/5994795262"
+    },
+    {
+      "id": "5986191637",
+      "title": "Mechanical Design Engineer PE",
+      "company": "Scuttlebutt Services",
+      "location": "Fondren, Harris County",
+      "posted": "2026-12-02T07:54:39Z",
+      "url": "https://www.adzuna.com/details/5986191637"
+    },
+    {
+      "id": "5986471428",
+      "title": "Mechanical Design Engineer Sr",
+      "company": "Lockheed Martin",
+      "location": "Cedar Hill, Dallas",
+      "posted": "2026-12-02T11:45:21Z",
+      "url": "https://www.adzuna.com/details/5986471428"
+    },
+    {
+      "id": "5990606179",
+      "title": "Mechanical Design Engineer III",
+      "company": "Rochester Sensors",
+      "location": "Coppell, Dallas",
+      "posted": "2026-12-05T01:06:56Z",
+      "url": "https://www.adzuna.com/details/5990606179"
+    },
+    {
+      "id": "5965894919",
+      "title": "Mechanical Design Engineer II",
+      "company": "Sager Electronics",
+      "location": "Coppell, Dallas",
+      "posted": "2026-11-14T08:04:41Z",
+      "url": "https://www.adzuna.com/details/5965894919"
+    },
+    {
+      "id": "5995244933",
+      "title": "Production - Mechanical Design Engineer",
+      "company": "Sawyer Composite, LLC",
+      "location": "Sansom Park, Tarrant County",
+      "posted": "2026-12-08T20:18:28Z",
+      "url": "https://www.adzuna.com/details/5995244933"
+    },
+    {
+      "id": "5986471446",
+      "title": "Mechanical Design Engineer - E2",
+      "company": "Lockheed Martin",
+      "location": "Cedar Hill, Dallas",
+      "posted": "2026-12-02T11:45:21Z",
+      "url": "https://www.adzuna.com/details/5986471446"
+    },
+    {
+      "id": "5983611689",
+      "title": "Entry Level Mechanical Design Engineer (2026)",
+      "company": "ABCO Subsea, LLC",
+      "location": "Satsuma, Harris County",
+      "posted": "2026-11-30T16:07:25Z",
+      "url": "https://www.adzuna.com/details/5983611689"
+    },
+    {
+      "id": "5996711035",
+      "title": "Senior Mechanical Design Engineer - Power Systems",
+      "company": "OmniOn Power Inc.",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-09T19:57:19Z",
+      "url": "https://www.adzuna.com/details/5996711035"
+    },
+    {
+      "id": "5970688425",
+      "title": "[Internship] Mechanical Engineers and Mechanical Design Engineers",
+      "company": "Erdos Miller",
+      "location": "Satsuma, Harris County",
+      "posted": "2026-11-18T13:37:24Z",
+      "url": "https://www.adzuna.com/details/5970688425"
+    },
+    {
+      "id": "5989557591",
+      "title": "Mechanical Design Engineer - Power Generation",
+      "company": "Automationtechies",
+      "location": "Galena Park, Harris County",
+      "posted": "2026-12-04T07:50:31Z",
+      "url": "https://www.adzuna.com/details/5989557591"
+    },
+    {
+      "id": "5976265264",
+      "title": "Mechanical Design Engineer Sr - E3",
+      "company": "Lockheed Martin",
+      "location": "Cedar Hill, Dallas",
+      "posted": "2026-11-23T12:04:49Z",
+      "url": "https://www.adzuna.com/details/5976265264"
+    },
+    {
+      "id": "6001422628",
+      "title": "Mechanical Design Engineer - OnSite Houston Texas",
+      "company": "Associates Systems",
+      "location": "Houston, Harris County",
+      "posted": "2026-12-12T11:21:33Z",
+      "url": "https://www.adzuna.com/details/6001422628"
+    },
+    {
+      "id": "5977327155",
+      "title": "Mechanical Design Engineer - Kiewit Nuclear Solutions",
+      "company": "Kiewit",
+      "location": "Old Sixth Ward, Houston",
+      "posted": "2026-11-24T11:49:27Z",
+      "url": "https://www.adzuna.com/details/5977327155"
+    },
+    {
+      "id": "5979068637",
+      "title": "Mechanical Design Engineer (Creo & Shop Support)",
+      "company": "Cintal, Inc.",
+      "location": "Seguin, Guadalupe County",
+      "posted": "2026-11-25T23:21:53Z",
+      "url": "https://www.adzuna.com/details/5979068637"
+    },
+    {
+      "id": "5964302860",
+      "title": "Senior Mechanical Design Engineer - Robotics & Automation",
+      "company": "Valstad",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-13T04:24:56Z",
+      "url": "https://www.adzuna.com/details/5964302860"
+    },
+    {
+      "id": "5972089715",
+      "title": "Mechanical Design Engineer - Outdoor Solar & ESS Inverters (EE26142)",
+      "company": "TMEIC Corporation Americas",
+      "location": "Brookshire, Waller County",
+      "posted": "2026-11-19T15:48:28Z",
+      "url": "https://www.adzuna.com/details/5972089715"
+    },
+    {
+      "id": "5969778240",
+      "title": "Data Center Construction Senior Mechanical Design Engineer",
+      "company": "Worldwide Mission Critical, LLC",
+      "location": "Plano, Collin County",
+      "posted": "2026-11-17T23:23:15Z",
+      "url": "https://www.adzuna.com/details/5969778240"
+    },
+    {
+      "id": "5998112093",
+      "title": "Aircraft Primary Structures Mechanical Design Engineer (NX)",
+      "company": "Insight Global",
+      "location": "Greenville, Hunt County",
+      "posted": "2026-12-10T11:48:18Z",
+      "url": "https://www.adzuna.com/details/5998112093"
+    },
+    {
+      "id": "5970029311",
+      "title": "Mechatronics Mechanical Design Engineer P3 – Space Systems",
+      "company": "Oceaneering",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-18T03:06:53Z",
+      "url": "https://www.adzuna.com/details/5970029311"
+    },
+    {
+      "id": "5971370315",
+      "title": "Senior Mechanical Design Engineer (Nuclear Steam Supply System)",
+      "company": "Johnson Service Group",
+      "location": "Crestwood, Houston",
+      "posted": "2026-11-19T03:43:02Z",
+      "url": "https://www.adzuna.com/details/5971370315"
+    },
+    {
+      "id": "6001419842",
+      "title": "Mechanical Engineer – Product Development",
+      "company": "Blue Signal Search",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-12-12T11:15:47Z",
+      "url": "https://www.adzuna.com/details/6001419842"
+    },
+    {
+      "id": "5974990780",
+      "title": "Sr. Mechanical Product Engineer, Data Center Eng, MPS",
+      "company": "Amazon",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-22T07:09:05Z",
+      "url": "https://www.adzuna.com/details/5974990780"
+    },
+    {
+      "id": "5992798502",
+      "title": "Principal Mechanical Engineer (Product Design & Integration)",
+      "company": "Dell, Inc.",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-06T20:16:10Z",
+      "url": "https://www.adzuna.com/details/5992798502"
+    },
+    {
+      "id": "5992798506",
+      "title": "Principal Mechanical Engineer (Product Design & Integration)",
+      "company": "Dell, Inc.",
+      "location": "Round Rock, Williamson County",
+      "posted": "2026-12-06T20:16:10Z",
+      "url": "https://www.adzuna.com/details/5992798506"
+    },
+    {
+      "id": "5991038761",
+      "title": "Principal Mechanical Engineer (Product Design & Integration)",
+      "company": "Dell Technologies",
+      "location": "Round Rock, Williamson County",
+      "posted": "2026-12-05T07:24:39Z",
+      "url": "https://www.adzuna.com/details/5991038761"
+    },
+    {
+      "id": "5974774231",
+      "title": "Mechanical Engineer - LV Switchboard Product Design",
+      "company": "Electronic Power Design",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-22T01:39:37Z",
+      "url": "https://www.adzuna.com/details/5974774231"
+    },
+    {
+      "id": "5974770380",
+      "title": "Associate Mechanical Engineer - LV Switchboard Product Design",
+      "company": "Electronic Power Design",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-22T01:26:35Z",
+      "url": "https://www.adzuna.com/details/5974770380"
+    },
+    {
+      "id": "5974985293",
+      "title": "Supplier Development Engineer, Mechanical (Starlink)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-11-22T07:00:10Z",
+      "url": "https://www.adzuna.com/details/5974985293"
+    },
+    {
+      "id": "5986256131",
+      "title": "Sr. Supplier Development Engineer, Mechanical Metrology (Starlink)",
+      "company": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "posted": "2026-12-02T08:10:08Z",
+      "url": "https://www.adzuna.com/details/5986256131"
+    },
+    {
+      "id": "5964759945",
+      "title": "Engineer, Mechanical Design - Graduate Development Program",
+      "company": "Celestica",
+      "location": "Buckingham, Dallas",
+      "posted": "2026-11-13T11:37:03Z",
+      "url": "https://www.adzuna.com/details/5964759945"
+    },
+    {
+      "id": "5979219100",
+      "title": "Mechanical Engineer - Low Cab Forward Development - Cab Interiors",
+      "company": "PACCAR",
+      "location": "Denton, Denton County",
+      "posted": "2026-11-26T01:59:48Z",
+      "url": "https://www.adzuna.com/details/5979219100"
+    },
+    {
+      "id": "5992638221",
+      "title": "Senior Associate, Mechanical Engineering",
+      "company": "Harris Corporation",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-06T13:24:52Z",
+      "url": "https://www.adzuna.com/details/5992638221"
+    },
+    {
+      "id": "5992638231",
+      "title": "Senior Specialist, Mechanical Engineering",
+      "company": "Harris Corporation",
+      "location": "Plano, Collin County",
+      "posted": "2026-12-06T13:24:53Z",
+      "url": "https://www.adzuna.com/details/5992638231"
+    },
+    {
+      "id": "5964989330",
+      "title": "Structures & Mechanisms Mechanical Engineer",
+      "company": "Maania Consultancy Services",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-13T17:26:51Z",
+      "url": "https://www.adzuna.com/details/5964989330"
+    },
+    {
+      "id": "6001438258",
+      "title": "Mechanical Engineer",
+      "company": "EchoStar",
+      "location": "Fort Bliss, El Paso County",
+      "posted": "2026-12-12T11:46:21Z",
+      "url": "https://www.adzuna.com/details/6001438258"
+    },
+    {
+      "id": "5972706119",
+      "title": "Mechanical Engineer II",
+      "company": "Knight Aerospace Careers",
+      "location": "Lackland Air Force Base, Bexar County",
+      "posted": "2026-11-20T04:37:32Z",
+      "url": "https://www.adzuna.com/details/5972706119"
+    },
+    {
+      "id": "5994423942",
+      "title": "Mechanical Engineer II ( TX)",
+      "company": "Johnson Service Group",
+      "location": "Prestonwood, Collin County",
+      "posted": "2026-12-08T05:28:23Z",
+      "url": "https://www.adzuna.com/details/5994423942"
+    },
+    {
+      "id": "5999041887",
+      "title": "Mechanical Engineering Drafter II",
+      "company": "Knight Aerospace Careers",
+      "location": "Lackland Air Force Base, Bexar County",
+      "posted": "2026-12-11T01:08:26Z",
+      "url": "https://www.adzuna.com/details/5999041887"
+    },
+    {
+      "id": "5979757273",
+      "title": "Mechanical Engineer",
+      "company": "Wellbore Integrity Solutions Careers",
+      "location": "Hillwood, Houston",
+      "posted": "2026-11-26T09:04:17Z",
+      "url": "https://www.adzuna.com/details/5979757273"
+    },
+    {
+      "id": "5995393791",
+      "title": "Plastic Mechanical Engineer (DfM)",
+      "company": "SFE",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-08T23:05:31Z",
+      "url": "https://www.adzuna.com/details/5995393791"
+    },
+    {
+      "id": "5984510751",
+      "title": "Mechanical Engineer",
+      "company": "NOV",
+      "location": "Everman, Tarrant County",
+      "posted": "2026-12-01T06:44:08Z",
+      "url": "https://www.adzuna.com/details/5984510751"
+    },
+    {
+      "id": "5971474903",
+      "title": "Senior Mechanical Engineer",
+      "company": "Airspan",
+      "location": "Plano, Collin County",
+      "posted": "2026-11-19T05:22:02Z",
+      "url": "https://www.adzuna.com/details/5971474903"
+    },
+    {
+      "id": "5975005211",
+      "title": "Sr. Mechanical Engineer",
+      "company": "NOV",
+      "location": "Jersey Village, Harris County",
+      "posted": "2026-11-22T07:47:32Z",
+      "url": "https://www.adzuna.com/details/5975005211"
+    },
+    {
+      "id": "5980301101",
+      "title": "Senior Mechanical Engineer",
+      "company": "HireReady Partners",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-26T23:09:03Z",
+      "url": "https://www.adzuna.com/details/5980301101"
+    },
+    {
+      "id": "5981494842",
+      "title": "Senior Mechanical Engineer",
+      "company": "Upcoresolutions",
+      "location": "Houston County, Texas",
+      "posted": "2026-11-28T02:39:46Z",
+      "url": "https://www.adzuna.com/details/5981494842"
+    },
+    {
+      "id": "5981491760",
+      "title": "Senior Mechanical Engineer",
+      "company": "Career Crunch",
+      "location": "Houston County, Texas",
+      "posted": "2026-11-28T02:39:00Z",
+      "url": "https://www.adzuna.com/details/5981491760"
+    },
+    {
+      "id": "5981657698",
+      "title": "Senior Mechanical Engineer - Iron Roughneck",
+      "company": "NOV",
+      "location": "Jersey Village, Harris County",
+      "posted": "2026-11-28T05:08:16Z",
+      "url": "https://www.adzuna.com/details/5981657698"
+    },
+    {
+      "id": "5982495473",
+      "title": "Senior Mechanical Engineer",
+      "company": "The Corporate Genius",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-29T03:46:49Z",
+      "url": "https://www.adzuna.com/details/5982495473"
+    },
+    {
+      "id": "5986471786",
+      "title": "Senior Mechanical Engineer",
+      "company": "ManpowerGroup",
+      "location": "Old Sixth Ward, Houston",
+      "posted": "2026-12-02T11:45:34Z",
+      "url": "https://www.adzuna.com/details/5986471786"
+    },
+    {
+      "id": "5978427826",
+      "title": "Mechanical Engineer",
+      "company": "Seguin TX",
+      "location": "Seguin, Guadalupe County",
+      "posted": "2026-11-25T08:56:30Z",
+      "url": "https://www.adzuna.com/details/5978427826"
+    },
+    {
+      "id": "5986304426",
+      "title": "Senior Mechanical Mud Pump Engineer",
+      "company": "Elevate Human Capital",
+      "location": "Jersey Village, Harris County",
+      "posted": "2026-12-02T08:21:53Z",
+      "url": "https://www.adzuna.com/details/5986304426"
+    },
+    {
+      "id": "6002259780",
+      "title": "Mechanical Engineer",
+      "company": "Jobot",
+      "location": "Irving, Dallas",
+      "posted": "2026-12-13T03:40:53Z",
+      "url": "https://www.adzuna.com/details/6002259780"
+    },
+    {
+      "id": "5998729727",
+      "title": "Manager, Mechanical Engineering (Data Center)",
+      "company": "SpaceX",
+      "location": "Texas, US",
+      "posted": "2026-12-10T19:44:22Z",
+      "url": "https://www.adzuna.com/details/5998729727"
+    },
+    {
+      "id": "6000054528",
+      "title": "Mechanical Engineer (Data Center)",
+      "company": "ROI Agency",
+      "location": "Houston, Harris County",
+      "posted": "2026-12-11T14:31:55Z",
+      "url": "https://www.adzuna.com/details/6000054528"
+    },
+    {
+      "id": "5999150485",
+      "title": "Mechanical Engineer",
+      "company": "United Alloy",
+      "location": "Seguin, Guadalupe County",
+      "posted": "2026-12-11T01:55:03Z",
+      "url": "https://www.adzuna.com/details/5999150485"
+    },
+    {
+      "id": "5964184820",
+      "title": "Lead Mechanical Engineer - PE",
+      "company": "System One",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-13T01:53:59Z",
+      "url": "https://www.adzuna.com/details/5964184820"
+    },
+    {
+      "id": "5988278601",
+      "title": "Healthcare MEP Mechanical Engineer",
+      "company": "Kimley-Horn",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-03T11:46:24Z",
+      "url": "https://www.adzuna.com/details/5988278601"
+    },
+    {
+      "id": "5981663980",
+      "title": "Lead Mechanical Engineer",
+      "company": "The Corporate Genius",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-28T05:30:27Z",
+      "url": "https://www.adzuna.com/details/5981663980"
+    },
+    {
+      "id": "5972869193",
+      "title": "Data Center Mechanical Engineer",
+      "company": "Google",
+      "location": "Amarillo, Potter County",
+      "posted": "2026-11-20T08:02:02Z",
+      "url": "https://www.adzuna.com/details/5972869193"
+    },
+    {
+      "id": "5994426954",
+      "title": "Mechanical Engineer 3 (NSSS Piping and Integration)",
+      "company": "Johnson Service Group",
+      "location": "Crestwood, Houston",
+      "posted": "2026-12-08T05:28:50Z",
+      "url": "https://www.adzuna.com/details/5994426954"
+    },
+    {
+      "id": "5989459064",
+      "title": "Data Center Metro Mechanical Engineer",
+      "company": "Google",
+      "location": "Amarillo, Potter County",
+      "posted": "2026-12-04T07:04:47Z",
+      "url": "https://www.adzuna.com/details/5989459064"
+    },
+    {
+      "id": "5974322712",
+      "title": "Mechanical Engineer III",
+      "company": "Quanta Services",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-21T11:09:47Z",
+      "url": "https://www.adzuna.com/details/5974322712"
+    },
+    {
+      "id": "5974322698",
+      "title": "Mechanical Engineer III",
+      "company": "Quanta Services",
+      "location": "Amarillo, Potter County",
+      "posted": "2026-11-21T11:09:47Z",
+      "url": "https://www.adzuna.com/details/5974322698"
+    },
+    {
+      "id": "5974322719",
+      "title": "Mechanical Engineer, Sr",
+      "company": "Quanta Services",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-21T11:09:47Z",
+      "url": "https://www.adzuna.com/details/5974322719"
+    },
+    {
+      "id": "5974322702",
+      "title": "Mechanical Engineer, Sr",
+      "company": "Quanta Services",
+      "location": "Amarillo, Potter County",
+      "posted": "2026-11-21T11:09:47Z",
+      "url": "https://www.adzuna.com/details/5974322702"
+    },
+    {
+      "id": "5981944051",
+      "title": "Senior Mechanical Engineer",
+      "company": "Parsons Corporation",
+      "location": "Old Sixth Ward, Houston",
+      "posted": "2026-11-28T12:00:29Z",
+      "url": "https://www.adzuna.com/details/5981944051"
+    },
+    {
+      "id": "5994797018",
+      "title": "Project Mechanical Engineer - Healthcare Buildings",
+      "company": "Olsson",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-12-08T11:48:47Z",
+      "url": "https://www.adzuna.com/details/5994797018"
+    },
+    {
+      "id": "6002441424",
+      "title": "Project Mechanical Engineer - Healthcare Buildings",
+      "company": "Olsson",
+      "location": "Dallas, Texas",
+      "posted": "2026-12-13T06:34:18Z",
+      "url": "https://www.adzuna.com/details/6002441424"
+    },
+    {
+      "id": "5974974387",
+      "title": "Senior Mechanical Engineer",
+      "company": "Arup",
+      "location": "Dallas, Texas",
+      "posted": "2026-11-22T06:49:51Z",
+      "url": "https://www.adzuna.com/details/5974974387"
+    },
+    {
+      "id": "5966802237",
+      "title": "Senior Mechanical Engineer",
+      "company": "Nabors",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-15T06:55:39Z",
+      "url": "https://www.adzuna.com/details/5966802237"
+    },
+    {
+      "id": "5997863363",
+      "title": "Mechanical Engineer",
+      "company": "Anthropic",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-10T08:17:05Z",
+      "url": "https://www.adzuna.com/details/5997863363"
+    },
+    {
+      "id": "5967973163",
+      "title": "Mechanical Engineer - MEP/HVAC",
+      "company": "Kiewit",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-16T11:45:14Z",
+      "url": "https://www.adzuna.com/details/5967973163"
+    },
+    {
+      "id": "5986333333",
+      "title": "Mechanical Engineer - Fluid Systems & Test Engineering",
+      "company": "Intuitive Machines",
+      "location": "Nassau Bay, Harris County",
+      "posted": "2026-12-02T08:46:13Z",
+      "url": "https://www.adzuna.com/details/5986333333"
+    },
+    {
+      "id": "5971856708",
+      "title": "Data Center Mechanical Engineer",
+      "company": "Google",
+      "location": "Amarillo, Potter County",
+      "posted": "2026-11-19T11:47:16Z",
+      "url": "https://www.adzuna.com/details/5971856708"
+    },
+    {
+      "id": "6001444927",
+      "title": "Mechanical Engineer - Compressors - Senior Technical Advisor",
+      "company": "KBR",
+      "location": "Old Sixth Ward, Houston",
+      "posted": "2026-12-12T11:51:09Z",
+      "url": "https://www.adzuna.com/details/6001444927"
+    },
+    {
+      "id": "5993513909",
+      "title": "Mid-Level Mechanical Engineer - Kiewit Power Engineering",
+      "company": "Kiewit",
+      "location": "Old Sixth Ward, Houston",
+      "posted": "2026-12-07T11:48:08Z",
+      "url": "https://www.adzuna.com/details/5993513909"
+    },
+    {
+      "id": "5997286544",
+      "title": "Director of Mechanical Engineering – Gas Turbine Power Generation",
+      "company": "Liberty Personnel Services, Inc",
+      "location": "Galena Park, Harris County",
+      "posted": "2026-12-10T05:25:14Z",
+      "url": "https://www.adzuna.com/details/5997286544"
+    },
+    {
+      "id": "5979561034",
+      "title": "Sr. Mechanical Engineer, Process and Piping",
+      "company": "NorthMark Strategies",
+      "location": "Dallas, Texas",
+      "posted": "2026-11-26T06:57:43Z",
+      "url": "https://www.adzuna.com/details/5979561034"
+    },
+    {
+      "id": "5978636531",
+      "title": "Sr. Mechanical Engineer/HVAC Project Lead",
+      "company": "Kiewit",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-25T11:52:08Z",
+      "url": "https://www.adzuna.com/details/5978636531"
+    },
+    {
+      "id": "5999923975",
+      "title": "Sr. Mechanical Engineer/HVAC Project Lead",
+      "company": "Kiewit",
+      "location": "Old Sixth Ward, Houston",
+      "posted": "2026-12-11T11:52:28Z",
+      "url": "https://www.adzuna.com/details/5999923975"
+    },
+    {
+      "id": "5979125380",
+      "title": "Sr. Mechanical Engineer, CFD and Acoustics",
+      "company": "NorthMark Strategies",
+      "location": "Dallas, Texas",
+      "posted": "2026-11-26T01:04:15Z",
+      "url": "https://www.adzuna.com/details/5979125380"
+    },
+    {
+      "id": "5988273398",
+      "title": "Data Center Metro Mechanical Engineer",
+      "company": "Google",
+      "location": "Amarillo, Potter County",
+      "posted": "2026-12-03T11:43:38Z",
+      "url": "https://www.adzuna.com/details/5988273398"
+    },
+    {
+      "id": "5979111877",
+      "title": "Sr. Mechanical Engineer, Grey Space Engineering",
+      "company": "NorthMark Strategies",
+      "location": "Dallas, Texas",
+      "posted": "2026-11-26T00:30:13Z",
+      "url": "https://www.adzuna.com/details/5979111877"
+    },
+    {
+      "id": "5974873459",
+      "title": "Mechanical Engineer",
+      "company": "Taleo Social Sourcing",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-22T03:50:16Z",
+      "url": "https://www.adzuna.com/details/5974873459"
+    },
+    {
+      "id": "5989227113",
+      "title": "Mechanical Engineer - Industrial/Manufacturing",
+      "company": "Robson Forensic",
+      "location": "Irving, Dallas",
+      "posted": "2026-12-04T02:18:35Z",
+      "url": "https://www.adzuna.com/details/5989227113"
+    },
+    {
+      "id": "5974883896",
+      "title": "Mechanical Engineer",
+      "company": "Taleo Social Sourcing",
+      "location": "Dallas, Texas",
+      "posted": "2026-11-22T04:08:17Z",
+      "url": "https://www.adzuna.com/details/5974883896"
+    },
+    {
+      "id": "5976711471",
+      "title": "Mechanical Engineer - Rotating Equipment & Vibration",
+      "company": "Rise Technical Recruitment",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-23T23:11:27Z",
+      "url": "https://www.adzuna.com/details/5976711471"
+    },
+    {
+      "id": "5965555201",
+      "title": "Senior Mechanical Engineer",
+      "company": "Stantec",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-14T04:00:02Z",
+      "url": "https://www.adzuna.com/details/5965555201"
+    },
+    {
+      "id": "5966095225",
+      "title": "Mechanical Engineer - Federal",
+      "company": "Jacobs",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-11-14T11:56:49Z",
+      "url": "https://www.adzuna.com/details/5966095225"
+    },
+    {
+      "id": "5988723395",
+      "title": "Mechanical Engineer",
+      "company": "Actalent",
+      "location": "Arlington, Tarrant County",
+      "posted": "2026-12-03T18:52:28Z",
+      "url": "https://www.adzuna.com/details/5988723395"
+    },
+    {
+      "id": "5994794928",
+      "title": "Mechanical Engineer - MEP",
+      "company": "Kimley-Horn",
+      "location": "Buckingham, Dallas",
+      "posted": "2026-12-08T11:47:02Z",
+      "url": "https://www.adzuna.com/details/5994794928"
+    },
+    {
+      "id": "5989097332",
+      "title": "Mechanical Engineer",
+      "company": "Actalent",
+      "location": "Arlington, Tarrant County",
+      "posted": "2026-12-04T01:03:05Z",
+      "url": "https://www.adzuna.com/details/5989097332"
+    },
+    {
+      "id": "5970129574",
+      "title": "Mechanical Engineer",
+      "company": "SSR Career",
+      "location": "Buckingham, Dallas",
+      "posted": "2026-11-18T05:42:05Z",
+      "url": "https://www.adzuna.com/details/5970129574"
+    },
+    {
+      "id": "5969285741",
+      "title": "Associate, Mechanical Engineering Lead",
+      "company": "Cowen Enterprises Group",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-17T12:34:08Z",
+      "url": "https://www.adzuna.com/details/5969285741"
+    },
+    {
+      "id": "5971474696",
+      "title": "Senior Mechanical Engineer",
+      "company": "Stantec",
+      "location": "Crestwood, Houston",
+      "posted": "2026-11-19T05:20:38Z",
+      "url": "https://www.adzuna.com/details/5971474696"
+    },
+    {
+      "id": "5979497520",
+      "title": "Mechanical Engineer",
+      "company": "Stantec",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-26T06:19:28Z",
+      "url": "https://www.adzuna.com/details/5979497520"
+    },
+    {
+      "id": "5990846675",
+      "title": "Senior Mechanical Engineer /PM",
+      "company": "Cleary Zimmermann Engineers",
+      "location": "Bryan, Brazos County",
+      "posted": "2026-12-05T03:10:46Z",
+      "url": "https://www.adzuna.com/details/5990846675"
+    },
+    {
+      "id": "5970548123",
+      "title": "Sr. Mechanical Engineer",
+      "company": "ManpowerGroup",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-11-18T11:54:08Z",
+      "url": "https://www.adzuna.com/details/5970548123"
+    },
+    {
+      "id": "5988277725",
+      "title": "Senior Mechanical Engineer - Federal",
+      "company": "Jacobs",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-12-03T11:45:57Z",
+      "url": "https://www.adzuna.com/details/5988277725"
+    },
+    {
+      "id": "5988277440",
+      "title": "Senior Mechanical Engineer - Federal",
+      "company": "Jacobs",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-12-03T11:45:49Z",
+      "url": "https://www.adzuna.com/details/5988277440"
+    },
+    {
+      "id": "5994794549",
+      "title": "Mechanical Engineering Intern - Summer 2027",
+      "company": "Jacobs",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-12-08T11:46:39Z",
+      "url": "https://www.adzuna.com/details/5994794549"
+    },
+    {
+      "id": "6000693458",
+      "title": "Mechanical Engineer I",
+      "company": "SSR Career",
+      "location": "Memorial, Houston",
+      "posted": "2026-12-12T01:20:31Z",
+      "url": "https://www.adzuna.com/details/6000693458"
+    },
+    {
+      "id": "6002417367",
+      "title": "Mechanical Engineer I",
+      "company": "SSR Career",
+      "location": "Dessau, Travis County",
+      "posted": "2026-12-13T06:05:39Z",
+      "url": "https://www.adzuna.com/details/6002417367"
+    },
+    {
+      "id": "5981041736",
+      "title": "Sr. Mechanical Engineer (PE) - Primoris Engineering",
+      "company": "Primoris Services Corporation",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-27T14:20:20Z",
+      "url": "https://www.adzuna.com/details/5981041736"
+    },
+    {
+      "id": "5998078928",
+      "title": "Mechanical Engineer",
+      "company": "Delek US Holdings",
+      "location": "Big Spring, Howard County",
+      "posted": "2026-12-10T11:42:33Z",
+      "url": "https://www.adzuna.com/details/5998078928"
+    },
+    {
+      "id": "5990585943",
+      "title": "Senior Mechanical Engineer /PM (Healthcare Focus)",
+      "company": "Cleary Zimmermann Engineers",
+      "location": "Prestonwood, Collin County",
+      "posted": "2026-12-05T00:37:30Z",
+      "url": "https://www.adzuna.com/details/5990585943"
+    },
+    {
+      "id": "5970135425",
+      "title": "Sr Mechanical Engineer - Static/Fixed Equipment",
+      "company": "E Technology L L C",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-18T05:57:52Z",
+      "url": "https://www.adzuna.com/details/5970135425"
+    },
+    {
+      "id": "5971476406",
+      "title": "Lead Mechanical Engineer - Offshore",
+      "company": "Worley",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-19T05:29:44Z",
+      "url": "https://www.adzuna.com/details/5971476406"
+    },
+    {
+      "id": "5981241063",
+      "title": "Associate, Mechanical Engineering Lead",
+      "company": "YK Solutions LLC",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-27T22:00:05Z",
+      "url": "https://www.adzuna.com/details/5981241063"
+    },
+    {
+      "id": "5971603779",
+      "title": "Lead Mechanical Engineer - Onshore",
+      "company": "Worley",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-19T08:00:17Z",
+      "url": "https://www.adzuna.com/details/5971603779"
+    },
+    {
+      "id": "5967585734",
+      "title": "Design Engineer (P.E.) - Mechanical & Electrical",
+      "company": "Jobot",
+      "location": "Fort Worth, Tarrant County",
+      "posted": "2026-11-16T03:26:41Z",
+      "url": "https://www.adzuna.com/details/5967585734"
+    },
+    {
+      "id": "5995735405",
+      "title": "Design Engineer (P.E.) - Mechanical & Electrical",
+      "company": "Jobot",
+      "location": "Crestwood, Houston",
+      "posted": "2026-12-09T03:08:22Z",
+      "url": "https://www.adzuna.com/details/5995735405"
+    },
+    {
+      "id": "5995735452",
+      "title": "Design Engineer (P.E.) - Mechanical & Electrical",
+      "company": "Jobot",
+      "location": "Waco, McLennan County",
+      "posted": "2026-12-09T03:08:23Z",
+      "url": "https://www.adzuna.com/details/5995735452"
+    },
+    {
+      "id": "5999868651",
+      "title": "Lead Mechanical Design Sales Engineer",
+      "company": "On Time Hire",
+      "location": "Rosenberg, Fort Bend County",
+      "posted": "2026-12-11T10:52:58Z",
+      "url": "https://www.adzuna.com/details/5999868651"
+    },
+    {
+      "id": "5995641638",
+      "title": "Lead Mechanical Design Sales Engineer",
+      "company": "On Time Hire",
+      "location": "Sienna Plantation, Fort Bend County",
+      "posted": "2026-12-09T01:46:31Z",
+      "url": "https://www.adzuna.com/details/5995641638"
+    },
+    {
+      "id": "5986265565",
+      "title": "Mechanical Engineer",
+      "company": "Wylie Consulting Engineers",
+      "location": "Crestwood, Houston",
+      "posted": "2026-12-02T08:14:00Z",
+      "url": "https://www.adzuna.com/details/5986265565"
+    },
+    {
+      "id": "5974143473",
+      "title": "Mechanical Engineer",
+      "company": "Arcadis",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-21T08:48:47Z",
+      "url": "https://www.adzuna.com/details/5974143473"
+    },
+    {
+      "id": "5994906222",
+      "title": "Mechanical Engineer, Vehicle Accident Reconstruction",
+      "company": "Rimkus",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-08T13:53:51Z",
+      "url": "https://www.adzuna.com/details/5994906222"
+    },
+    {
+      "id": "5994906088",
+      "title": "Mechanical Engineer, Vehicle Accident Reconstruction",
+      "company": "Rimkus",
+      "location": "Mcallen, Hidalgo County",
+      "posted": "2026-12-08T13:53:51Z",
+      "url": "https://www.adzuna.com/details/5994906088"
+    },
+    {
+      "id": "5974057667",
+      "title": "Senior Mechanical Engineer",
+      "company": "Arcadis",
+      "location": "Highland Park, Dallas",
+      "posted": "2026-11-21T07:54:28Z",
+      "url": "https://www.adzuna.com/details/5974057667"
+    },
+    {
+      "id": "5981944042",
+      "title": "Mechanical Engineer",
+      "company": "Parsons Corporation",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-28T12:00:29Z",
+      "url": "https://www.adzuna.com/details/5981944042"
+    },
+    {
+      "id": "5981944043",
+      "title": "Mechanical Engineer",
+      "company": "Parsons Corporation",
+      "location": "Terrell Hills, Bexar County",
+      "posted": "2026-11-28T12:00:29Z",
+      "url": "https://www.adzuna.com/details/5981944043"
+    },
+    {
+      "id": "5990603648",
+      "title": "Sr Mechanical Process Engineer",
+      "company": "Actalent",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-05T01:04:28Z",
+      "url": "https://www.adzuna.com/details/5990603648"
+    },
+    {
+      "id": "5973882556",
+      "title": "ENGINEER - RESEARCH ENGINEER - Mechanical Engineer",
+      "company": "Southwest Research Institute",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-11-21T03:50:22Z",
+      "url": "https://www.adzuna.com/details/5973882556"
+    },
+    {
+      "id": "5972009233",
+      "title": "Mechanical Engineer II",
+      "company": "Atec",
+      "location": "Stafford, Fort Bend County",
+      "posted": "2026-11-19T14:17:21Z",
+      "url": "https://www.adzuna.com/details/5972009233"
+    },
+    {
+      "id": "5986265515",
+      "title": "Senior Mechanical Engineer",
+      "company": "EnQuest Energy Solutions",
+      "location": "North Central, Houston",
+      "posted": "2026-12-02T08:14:00Z",
+      "url": "https://www.adzuna.com/details/5986265515"
+    },
+    {
+      "id": "5970134859",
+      "title": "Intern - Mechanical Engineering (Nabors)",
+      "company": "Nabors",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-18T05:56:06Z",
+      "url": "https://www.adzuna.com/details/5970134859"
+    },
+    {
+      "id": "5993811987",
+      "title": "Mechanical Engineer",
+      "company": "Actalent",
+      "location": "Arlington, Tarrant County",
+      "posted": "2026-12-07T19:15:18Z",
+      "url": "https://www.adzuna.com/details/5993811987"
+    },
+    {
+      "id": "5995023897",
+      "title": "Mechanical Engineer",
+      "company": "Actalent",
+      "location": "Rhome, Wise County",
+      "posted": "2026-12-08T17:25:25Z",
+      "url": "https://www.adzuna.com/details/5995023897"
+    },
+    {
+      "id": "5992644676",
+      "title": "Mechanical Engineer (Remote-Midwest USA)",
+      "company": "Zen Sherpa LLC",
+      "location": "Galena Park, Harris County",
+      "posted": "2026-12-06T13:50:50Z",
+      "url": "https://www.adzuna.com/details/5992644676"
+    },
+    {
+      "id": "6000996592",
+      "title": "Mechanical Engineer",
+      "company": "Elwood Staffing",
+      "location": "Grapevine, Tarrant County",
+      "posted": "2026-12-12T05:28:29Z",
+      "url": "https://www.adzuna.com/details/6000996592"
+    },
+    {
+      "id": "5966613851",
+      "title": "Mechanical Engineer II",
+      "company": "Nabors",
+      "location": "Houston, Harris County",
+      "posted": "2026-11-15T01:54:11Z",
+      "url": "https://www.adzuna.com/details/5966613851"
+    },
+    {
+      "id": "5990800994",
+      "title": "ENGINEER - RESEARCH ENGINEER - Mechanical Engineer - Pilot Plants",
+      "company": "Southwest Research Institute",
+      "location": "San Antonio, Bexar County",
+      "posted": "2026-12-05T02:50:44Z",
+      "url": "https://www.adzuna.com/details/5990800994"
+    },
+    {
+      "id": "5992149053",
+      "title": "Nuclear Mechanical Engineer",
+      "company": "Baker Hughes",
+      "location": "Pasadena, Harris County",
+      "posted": "2026-12-06T03:31:35Z",
+      "url": "https://www.adzuna.com/details/5992149053"
+    },
+    {
+      "id": "5990060542",
+      "title": "Nuclear Mechanical Engineer",
+      "company": "Baker Hughes",
+      "location": "Pasadena, Harris County",
+      "posted": "2026-12-04T18:53:43Z",
+      "url": "https://www.adzuna.com/details/5990060542"
+    },
+    {
+      "id": "5992271126",
+      "title": "Nuclear Lead Mechanical Engineer",
+      "company": "Baker Hughes",
+      "location": "Pasadena, Harris County",
+      "posted": "2026-12-06T06:53:12Z",
+      "url": "https://www.adzuna.com/details/5992271126"
+    },
+    {
+      "id": "5990060541",
+      "title": "Nuclear Lead Mechanical Engineer",
+      "company": "Baker Hughes",
+      "location": "Pasadena, Harris County",
+      "posted": "2026-12-04T18:53:43Z",
+      "url": "https://www.adzuna.com/details/5990060541"
+    },
+    {
+      "id": "5970491105",
+      "title": "Senior Mechanical Project Engineer",
+      "company": "Enchanted Rock Management",
+      "location": "Crestwood, Houston",
+      "posted": "2026-11-18T10:55:26Z",
+      "url": "https://www.adzuna.com/details/5970491105"
+    },
+    {
+      "id": "6002076846",
+      "title": "Mechanical Engineering Manager – Santa Fe, TX",
+      "company": "Distro",
+      "location": "Alta Loma, Galveston County",
+      "posted": "2026-12-12T23:26:14Z",
+      "url": "https://www.adzuna.com/details/6002076846"
+    },
+    {
+      "id": "5972314184",
+      "title": "Staff, AI & Mechanical Automation Engineer",
+      "company": "Celestica International LP",
+      "location": "Richardson, Dallas",
+      "posted": "2026-11-19T22:06:37Z",
+      "url": "https://www.adzuna.com/details/5972314184"
+    },
+    {
+      "id": "6002273673",
+      "title": "Mechanical Engineering Manager – Santa Fe, TX",
+      "company": "Distro",
+      "location": "Santa Fe, Galveston County",
+      "posted": "2026-12-13T03:51:25Z",
+      "url": "https://www.adzuna.com/details/6002273673"
+    }
+  ]
+}
