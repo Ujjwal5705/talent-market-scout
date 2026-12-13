@@ -7,6 +7,7 @@ from scout.schemas import AnalysedPosting
 
 # Only variants that cannot be matched by removing spaces and punctuation
 ALIASES = {
+    "autocadcivil3d": "civil3d",
     "postgres": "postgresql",
     "psql": "postgresql",
     "js": "javascript",

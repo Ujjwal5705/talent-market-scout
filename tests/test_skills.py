@@ -16,6 +16,7 @@ def analysed(id, *skills):
         ("React", "ReactJS", "React.js"),
         ("Python", "Python 3", "python3"),
         ("Excel", "MS Excel", "Microsoft Excel"),
+        ("Civil 3D", "AutoCAD Civil 3D"),
     ],
 )
 def test_variants_share_a_key(variants):
